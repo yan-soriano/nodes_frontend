@@ -1,0 +1,24 @@
+.container {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url("../Images/bg.png");
+    background-size: cover;
+    background-position: center;
+    position: relative; /* Добавляем для точного позиционирования текста */
+  }
+  
+  .text {
+    position: absolute;
+    top: 379px;
+    left: 164px;
+    font-family: 'SF Pro', sans-serif;
+    font-weight: 700;
+    font-size: 48px;
+    line-height: 56px;
+    letter-spacing: 0px;
+    color: white;
+    vertical-align: middle;
+  }
+  
