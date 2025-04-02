@@ -1,0 +1,27 @@
+.loginBox {
+    position: absolute;
+    top: 160px;
+    left: 748px;
+    right: 268px;
+    bottom: 191px;
+    
+    width: 424px;
+    height: 549px;
+    border-radius: 46px;
+    border-width: 1px;
+    
+    background: #8080804D;
+    background-blend-mode: luminosity;
+  
+    border: 1px solid;
+    border-image-source: linear-gradient(
+      156.52deg, 
+      rgba(255, 255, 255, 0.4) 2.12%, 
+      rgba(255, 255, 255, 0.0001) 39%, 
+      rgba(255, 255, 255, 0.0001) 54.33%, 
+      rgba(255, 255, 255, 0.1) 93.02%
+    );
+  
+    backdrop-filter: blur(100px);
+  }
+  
