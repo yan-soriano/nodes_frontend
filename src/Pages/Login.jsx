@@ -1,5 +1,5 @@
 import styles from "../Styles/Login.module.css";
-import LoginForm from "./LoginForm"; // Подключаем форму
+import LoginForm from "./LoginForm"; 
 
 export default function Login() {
   return (

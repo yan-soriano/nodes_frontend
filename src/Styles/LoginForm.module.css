@@ -1,9 +1,7 @@
 .loginBox {
-    position: absolute;
+    position: fixed;
     top: 160px;
-    left: 748px;
     right: 268px;
-    bottom: 191px;
     
     width: 424px;
     height: 549px;
@@ -24,4 +22,33 @@
   
     backdrop-filter: blur(100px);
   }
+
+  .sign {
+    position: fixed;
+    top: 188.5px;
+    right: 199px;
+    width: 562px;
+    height: 35px;
+    font-family: 'SF Pro', sans-serif;
+    font-weight: 700;
+    font-size: 29px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    text-align: center;
+    vertical-align: middle;
+    color: white; 
+}
+
+  .action {
+    position: fixed;
+    top: 614px;
+    right: 377px;
+    background: #FFFFFF12;
+    background-blend-mode: color-dodge;
+    background: #5E5E5E2E;
+    width: 206px;
+    height: 54px;
+    border-radius: 100px;
+  }
+  
   
