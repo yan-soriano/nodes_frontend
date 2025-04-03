@@ -1,0 +1,221 @@
+.loginBox {
+    position: fixed;
+    top: 160px;
+    right: 268px;
+    
+    width: 424px;
+    height: 549px;
+    border-radius: 46px;
+    border-width: 1px;
+    
+    background: #8080804D;
+    background-blend-mode: luminosity;
+  
+    border: 1px solid;
+    border-image-source: linear-gradient(
+      156.52deg, 
+      rgba(255, 255, 255, 0.4) 2.12%, 
+      rgba(255, 255, 255, 0.0001) 39%, 
+      rgba(255, 255, 255, 0.0001) 54.33%, 
+      rgba(255, 255, 255, 0.1) 93.02%
+    );
+  
+    backdrop-filter: blur(100px);
+  }
+
+  .sign {
+    position: absolute;
+    top: 28.5px;
+    right: -65px;
+    
+    width: 562px;
+    height: 35px;
+    
+    font-family: 'SF Pro', sans-serif;
+    font-weight: 700;
+    font-size: 29px;
+    text-align: center;
+    color: white;
+}
+
+.uborder {
+  all: unset;
+  position: absolute;
+  bottom: 41px;
+  right: 109px;
+
+  width: 206px;
+  height: 54px;
+  border-radius: 100px;
+  
+  background: rgba(255, 255, 255, 0.07);
+  background-blend-mode: color-dodge;
+  background: rgba(216, 210, 210, 0.16);
+
+  font-family: 'SF Pro', sans-serif;
+  font-weight: 540;
+  font-size: 19px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  vertical-align: middle;
+  color: white;
+  text-align: center;
+
+  cursor: pointer;
+}
+
+.tborder {
+  all: unset;
+  position: absolute;
+  top: 365px;
+  right: 59.5px;
+
+  width: 305px;
+  height: 46px;
+  border-radius: 100px;
+
+  background: var(--Miscellaneous-Sidebar-Text---Selected, rgba(0, 122, 255, 1));
+  
+  font-family: 'SF Pro', sans-serif;
+  font-weight: 540;
+  font-size: 19px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  vertical-align: middle;
+  color: white;
+  text-align: center;
+
+  cursor: pointer;
+}
+
+.email {
+  all: unset;
+  position: absolute;
+  top: 119px;
+  right: 59.5px;
+
+  width: 305px;
+  height: 44px;
+  padding-right: 20px;
+  padding-left: 20px;
+  border-radius: 12px;
+
+  background: rgba(208, 208, 208, 0.5);
+  background-blend-mode: luminosity;
+  background: rgba(0, 0, 0, 0.1);
+
+  box-shadow: 1px 1.5px 4px 0px rgba(0, 0, 0, 0.1) inset;
+  box-shadow: 1px 1.5px 4px 0px rgba(0, 0, 0, 0.08) inset;
+  box-shadow: 0px -0.5px 1px 0px rgba(255, 255, 255, 0.25) inset;
+  box-shadow: 0px -0.5px 1px 0px rgba(255, 255, 255, 0.3) inset;
+
+  color: white;
+
+  box-sizing: border-box;
+}
+
+.email::placeholder { 
+  color: #8BB9E0;
+  opacity: 1; /* Полностью видимый цвет */
+}
+
+
+.nickname {
+  all: unset;
+  position: absolute;
+  top: 179px;
+  right: 59.5px;
+
+  width: 305px;
+  height: 44px;
+  padding-right: 20px;
+  padding-left: 20px;
+  border-radius: 12px;
+
+  background: rgba(208, 208, 208, 0.5);
+  background-blend-mode: luminosity;
+  background: rgba(0, 0, 0, 0.1);
+
+  box-shadow: 1px 1.5px 4px 0px rgba(0, 0, 0, 0.1) inset;
+  box-shadow: 1px 1.5px 4px 0px rgba(0, 0, 0, 0.08) inset;
+  box-shadow: 0px -0.5px 1px 0px rgba(255, 255, 255, 0.25) inset;
+  box-shadow: 0px -0.5px 1px 0px rgba(255, 255, 255, 0.3) inset;
+
+  color: white;
+
+  box-sizing: border-box;
+}
+
+.nickname::placeholder { 
+  color: #8BB9E0;
+  opacity: 1; /* Полностью видимый цвет */
+}
+
+.password {
+    all: unset;
+    position: absolute;
+    top: 239px;
+    right: 59.5px;
+  
+    width: 305px;
+    height: 44px;
+    padding-right: 20px;
+    padding-left: 20px;
+    border-radius: 12px;
+  
+    background: rgba(208, 208, 208, 0.5);
+    background-blend-mode: luminosity;
+    background: rgba(0, 0, 0, 0.1);
+  
+    box-shadow: 1px 1.5px 4px 0px rgba(0, 0, 0, 0.1) inset;
+    box-shadow: 1px 1.5px 4px 0px rgba(0, 0, 0, 0.08) inset;
+    box-shadow: 0px -0.5px 1px 0px rgba(255, 255, 255, 0.25) inset;
+    box-shadow: 0px -0.5px 1px 0px rgba(255, 255, 255, 0.3) inset;
+  
+    color: white;
+  
+    box-sizing: border-box;
+  }
+  
+.password::placeholder { 
+    color: #8BB9E0;
+    opacity: 1; /* Полностью видимый цвет */
+  }
+
+.checkbox {
+    position: absolute;
+    top: 300px;
+    left: 15px;
+    text-align: center;
+    color: #8BB9E0;
+
+    width: 400px;
+    height: 44px;
+}
+
+.link {
+    text-decoration: none;
+    color: #8BB9E0;
+}
+
+.info {
+  all: unset;
+  position: absolute;
+  top: 28.5px;
+  right: 30px;
+
+
+  width: 32px;
+  height: 32px;
+  border-radius: 500px;
+
+  background: rgba(255, 255, 255, 0.07);
+  background-blend-mode: color-dodge;
+  background: rgba(216, 210, 210, 0.16);
+
+  text-align: center;
+  color: white;
+  font-size: 20px;
+
+  cursor: pointer;
+} 
