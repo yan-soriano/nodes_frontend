@@ -24,31 +24,179 @@
   }
 
   .sign {
-    position: fixed;
-    top: 188.5px;
-    right: 199px;
+    position: absolute;
+    top: 28.5px;
+    right: -65px;
+    
     width: 562px;
     height: 35px;
+    
     font-family: 'SF Pro', sans-serif;
     font-weight: 700;
     font-size: 29px;
-    line-height: 100%;
-    letter-spacing: 0px;
     text-align: center;
-    vertical-align: middle;
-    color: white; 
+    color: white;
 }
 
-  .action {
-    position: fixed;
-    top: 614px;
-    right: 377px;
-    background: #FFFFFF12;
-    background-blend-mode: color-dodge;
-    background: #5E5E5E2E;
-    width: 206px;
-    height: 54px;
-    border-radius: 100px;
-  }
+.uborder {
+  all: unset;
+  position: absolute;
+  bottom: 41px;
+  right: 109px;
+
+  width: 206px;
+  height: 54px;
+  border-radius: 100px;
   
+  background: rgba(255, 255, 255, 0.07);
+  background-blend-mode: color-dodge;
+  background: rgba(216, 210, 210, 0.16);
+
+  font-family: 'SF Pro', sans-serif;
+  font-weight: 540;
+  font-size: 19px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  vertical-align: middle;
+  color: white;
+  text-align: center;
+
+  cursor: pointer;
+}
+
+.tborder {
+  all: unset;
+  position: absolute;
+  top: 281px;
+  right: 59.5px;
+
+  width: 305px;
+  height: 46px;
+  border-radius: 100px;
+
+  background: var(--Miscellaneous-Sidebar-Text---Selected, rgba(0, 122, 255, 1));
+  
+  font-family: 'SF Pro', sans-serif;
+  font-weight: 540;
+  font-size: 19px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  vertical-align: middle;
+  color: white;
+  text-align: center;
+
+  cursor: pointer;
+}
+
+.email {
+  all: unset;
+  position: absolute;
+  top: 119px;
+  right: 59.5px;
+
+  width: 305px;
+  height: 44px;
+  padding-right: 20px;
+  padding-left: 20px;
+  border-radius: 12px;
+
+  background: rgba(208, 208, 208, 0.5);
+  background-blend-mode: luminosity;
+  background: rgba(0, 0, 0, 0.1);
+
+  box-shadow: 1px 1.5px 4px 0px rgba(0, 0, 0, 0.1) inset;
+  box-shadow: 1px 1.5px 4px 0px rgba(0, 0, 0, 0.08) inset;
+  box-shadow: 0px -0.5px 1px 0px rgba(255, 255, 255, 0.25) inset;
+  box-shadow: 0px -0.5px 1px 0px rgba(255, 255, 255, 0.3) inset;
+
+  color: white;
+
+  box-sizing: border-box;
+}
+
+.password {
+  all: unset;
+  position: absolute;
+  top: 179px;
+  right: 59.5px;
+
+  width: 305px;
+  height: 44px;
+  padding-right: 20px;
+  padding-left: 20px;
+  border-radius: 12px;
+
+  background: rgba(208, 208, 208, 0.5);
+  background-blend-mode: luminosity;
+  background: rgba(0, 0, 0, 0.1);
+
+  box-shadow: 1px 1.5px 4px 0px rgba(0, 0, 0, 0.1) inset;
+  box-shadow: 1px 1.5px 4px 0px rgba(0, 0, 0, 0.08) inset;
+  box-shadow: 0px -0.5px 1px 0px rgba(255, 255, 255, 0.25) inset;
+  box-shadow: 0px -0.5px 1px 0px rgba(255, 255, 255, 0.3) inset;
+
+  color: white;
+
+  box-sizing: border-box;
+}
+
+.info {
+  all: unset;
+  position: absolute;
+  top: 28.5px;
+  right: 30px;
+
+
+  width: 32px;
+  height: 32px;
+  border-radius: 500px;
+
+  background: rgba(255, 255, 255, 0.07);
+  background-blend-mode: color-dodge;
+  background: rgba(216, 210, 210, 0.16);
+
+  text-align: center;
+  color: white;
+  font-size: 20px;
+
+  cursor: pointer;
+}
+
+.forgotp {
+  position: absolute;
+  top: 239px;
+  right: 128px;
+
+  width: 169px;
+  height: 20px;
+
+  font-family: 'SF Pro', sans-serif;
+  font-weight: 550;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  vertical-align: middle;
+  text-decoration: none;
+
+  color: rgba(217, 186, 186, 0.4);
+}  
+
+.reg {
+  position: absolute;
+  top: 419px;
+  right: 126px;
+
+  width: 169px;
+  height: 20px;
+
+  font-family: 'SF Pro', sans-serif;
+  font-weight: 550;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  vertical-align: middle;
+  text-decoration: none;
+
+  color: rgba(217, 186, 186, 0.4);
+}
   
