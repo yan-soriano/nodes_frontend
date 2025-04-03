@@ -1,10 +1,15 @@
+import { Link } from "react-router-dom";
 import styles from "../Styles/SignUpForm.module.css"; 
 
 export default function SignUpForm() {
   return ( 
     <div className={styles.loginBox}>
       <div className={styles.sign}>Sign in</div>
-      <button className={styles.uborder}>Already have an account?</button>
+
+        <Link to="/Login" style={{ display: 'block' }}>
+            <button className={styles.uborder}>Already have an account?</button>
+        </Link>
+
       <button className={styles.tborder}>Register</button>
       
       <input 
