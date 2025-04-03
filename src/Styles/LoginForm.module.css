@@ -114,6 +114,12 @@
   box-sizing: border-box;
 }
 
+.email::placeholder { 
+  color: #8BB9E0;
+  opacity: 1; /* Полностью видимый цвет */
+}
+
+
 .password {
   all: unset;
   position: absolute;
@@ -139,6 +145,12 @@
 
   box-sizing: border-box;
 }
+
+.password::placeholder { 
+  color: #8BB9E0;
+  opacity: 1; /* Полностью видимый цвет */
+}
+
 
 .info {
   all: unset;
@@ -199,4 +211,6 @@
 
   color: rgba(217, 186, 186, 0.4);
 }
+
+
   
