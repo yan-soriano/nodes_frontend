@@ -1,44 +1,98 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import styles from "../Styles/SignUpForm.module.css"; 
+import styles from "../Styles/SignUpForm.module.css";
 
 export default function SignUpForm() {
-  return ( 
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [password, setPassword] = useState("");
+  const [agree, setAgree] = useState(false);
+
+  const handleRegister = async () => {
+    if (!agree) {
+      alert("Нужно согласиться с политикой конфиденциальности");
+      return;
+    }
+
+    const userData = {
+      email: email,
+      name: name,
+      password: password
+    };
+
+    try {
+      const response = await fetch("http://localhost:8080/api/auth/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(userData)
+      });
+
+      if (response.ok) {
+        const message = await response.text();
+        alert(message); // Показываем "Пользователь зарегистрирован!"
+      } else {
+        const errorText = await response.text();
+        alert(`Ошибка: ${errorText}`);
+      }
+    } catch (error) {
+      console.error("Ошибка при регистрации:", error);
+      alert("Произошла ошибка при регистрации.");
+    }
+  };
+
+  return (
     <div className={styles.loginBox}>
       <div className={styles.sign}>Sign in</div>
 
-        <Link to="/Login" style={{ display: 'block' }}>
-            <button className={styles.uborder}>Already have an account?</button>
-        </Link>
+      <Link to="/Login" style={{ display: 'block' }}>
+        <button className={styles.uborder}>Already have an account?</button>
+      </Link>
 
-      <button className={styles.tborder}>Register</button>
-      
-      <input 
-        type="email" 
-        className={styles.email} 
-        placeholder="Enter your email" 
+      <button className={styles.tborder} onClick={handleRegister}>
+        Register
+      </button>
+
+      <input
+        type="email"
+        className={styles.email}
+        placeholder="Enter your email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
       />
 
-      <input 
-        type="nickname" 
-        className={styles.nickname} 
-        placeholder="Enter your Name" 
+      <input
+        type="text"
+        className={styles.nickname}
+        placeholder="Enter your Name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
       />
 
-      <input 
-        type="password" 
-        className={styles.password} 
-        placeholder="Enter your password" 
+      <input
+        type="password"
+        className={styles.password}
+        placeholder="Enter your password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
       />
 
       <div>
-        {/* Чекбокс и ссылка на политику конфиденциальности */}
         <label className={styles.checkbox}>
-          <input type="checkbox" />
-          Я согласен на обработку данных согласно с <a href="#" target="_blank" className={styles.link}>Политикой конфиденциальности</a>
+          <input
+            type="checkbox"
+            checked={agree}
+            onChange={(e) => setAgree(e.target.checked)}
+          />
+          Я согласен на обработку данных согласно с{" "}
+          <a href="#" target="_blank" className={styles.link}>
+            Политикой конфиденциальности
+          </a>
         </label>
       </div>
 
       <button className={styles.info}>🛈</button>
-    </div> 
+    </div>
   );
 }
