@@ -77,7 +77,7 @@ export default function LoginForm() {
       <a href="#" className={styles.forgotp}>Forgot your password?</a>
 
       <Link to="/SignUp" style={{ display: 'block' }}>
-          Don't have an account?
+        <a href="#" className={styles.reg}>Don't have an account?</a>
       </Link>
     </div>
   );
