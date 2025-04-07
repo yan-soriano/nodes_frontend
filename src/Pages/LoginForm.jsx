@@ -36,7 +36,7 @@ export default function LoginForm() {
       console.log("✅ userData from backend:", userData);
       dispatch(setUser(userData));
       console.log("✅ Dispatched setUser!");
-      navigate("/home");
+      navigate("/main");
     } catch (error) {
       setError(error.message);
     }
