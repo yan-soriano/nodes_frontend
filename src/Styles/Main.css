@@ -48,7 +48,34 @@
   flex-direction: column;
   gap: 20px; /* Увеличиваем промежуток между постами */
   align-items: flex-start; /* Выравниваем посты по левому краю */
+
+  overflow-y: scroll;
+  overflow-x: hidden;
 }
+
+/* Общий контейнер скроллбара */
+::-webkit-scrollbar {
+  width: 8px; /* или height: 8px для горизонтального */
+}
+
+/* Трек (фон скроллбара) */
+::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 10px;
+}
+
+/* Ползунок */
+::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 10px;
+  border: 2px solid #f0f0f0; /* вокруг ползунка */
+}
+
+/* При наведении */
+::-webkit-scrollbar-thumb:hover {
+  background-color: #555;
+}
+
 
 .post-card {
   background-color: rgba(255, 255, 255, 0.1);

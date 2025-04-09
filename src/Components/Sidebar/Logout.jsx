@@ -1,7 +1,8 @@
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { logout } from "../../store/AuthSlice"; // проверь путь к authSlice
+import { logout } from "../../store/AuthSlice";
 import styles from "./Sidebar.module.css";
+import { ReactComponent as LogoutIcon } from "../../Images/logout.svg"; // Импорт SVG как компонент
 
 export default function Logout() {
   const dispatch = useDispatch();
@@ -14,12 +15,9 @@ export default function Logout() {
 
   return (
     <div className={styles.logout} onClick={handleLogout}>
-      <img
-        src="https://cdn-icons-png.flaticon.com/512/1828/1828490.png"
-        alt="Logout"
-        className={styles.logoutImage}
-      />
-      <button className={styles.logoutButton}>Logout</button>
+      <button className={styles.logoutButton}>
+        <LogoutIcon className={styles.logoutIcon} />
+      </button>
     </div>
   );
 }

@@ -26,6 +26,32 @@
   color: white;
 }
 
+.logout {
+  position: absolute;
+  top: 24px;
+  left: 1430px;
+  width: 44px;
+  height: 44px;
+  gap: 8px;
+  border-radius: 50px;
+
+  background: rgba(255, 255, 255, 0.07);
+  background-blend-mode: color-dodge;
+  background: rgba(216, 210, 210, 0.16);
+}
+
+.logoutIcon {
+  position: absolute;
+  fill: #fff;
+  top: 11px;
+  left: 13px;
+  width: 22px;
+  height: 22px;
+  stroke: #fff;
+  stroke-width: 45;
+}
+
+
 .home {
   position: absolute;
   top: 92px;
