@@ -12,11 +12,7 @@ export default function Main() {
       <Sidebar />
 
       {/* Вставляем компонент Feed */}
-      <div class="main-page">
       <Feed />
-      </div>
-      
-
     </div>
   );
 }
