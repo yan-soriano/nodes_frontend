@@ -1,4 +1,4 @@
-.overlay {
+.modal-overlay {
     position: fixed;
     top: 0;
     left: 0;
@@ -18,6 +18,8 @@
     max-width: 90%;
     padding: 20px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 1001;
   }
   
   .header {

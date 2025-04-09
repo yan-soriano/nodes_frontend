@@ -1,5 +1,8 @@
+// src/Pages/Main.js
+import React from "react";
+import Sidebar from "../Components/Sidebar/Sidebar";
+import Feed from "../Components/Feed"; // Импортируем компонент Feed
 import "../Styles/Main.css";
-import Sidebar from "../Components/Sidebar/Sidebar"; // <-- исправленный путь
 
 export default function Main() {
   return (
@@ -7,6 +10,9 @@ export default function Main() {
       <div className="overlay"></div>
       <h1 className="nav">Main Page</h1>
       <Sidebar />
+
+      {/* Вставляем компонент Feed */}
+      <Feed />
     </div>
   );
 }
