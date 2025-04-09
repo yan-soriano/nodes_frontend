@@ -136,3 +136,7 @@
   z-index: 999;
   border-radius: 10px;
 }
+
+.main-page {
+  overflow-y: scroll;
+}
