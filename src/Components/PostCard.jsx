@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { FaRegHeart, FaRegComment, FaShareAlt } from "react-icons/fa";
 import { useSelector } from "react-redux";
+import Comments from "./Comments"; // Импортируем компонент комментариев
 import "../Styles/PostCard.css";
 
 const PostCard = ({ post, onEdit, onDelete }) => {
@@ -9,19 +10,6 @@ const PostCard = ({ post, onEdit, onDelete }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [updatedContent, setUpdatedContent] = useState(post.content);
   const [likesCount, setLikesCount] = useState(post.likesCount);
-  const [newComment, setNewComment] = useState("");
-  const [comments, setComments] = useState(post.comments || []); // Начальные комментарии из пропсов
-  const [isCommenting, setIsCommenting] = useState(false); // Состояние для отображения поля ввода комментария
-
-  useEffect(() => {
-    if (!post.comments) {
-      // Если комментарии не переданы через props, загружаем их с сервера
-      fetch(`http://localhost:8080/api/posts/${post.postId}/comments`)
-        .then((response) => response.json())
-        .then((data) => setComments(data))
-        .catch((error) => console.error("Ошибка при загрузке комментариев:", error));
-    }
-  }, [post.postId]);
 
   const handleEditToggle = () => {
     setIsEditing(!isEditing);
@@ -51,35 +39,6 @@ const PostCard = ({ post, onEdit, onDelete }) => {
       }
     } catch (error) {
       console.error("Ошибка при обновлении лайков:", error);
-    }
-  };
-
-  const handleAddComment = async () => {
-    if (!newComment) return; // Не отправлять пустой комментарий
-
-    try {
-      const response = await fetch(`http://localhost:8080/api/posts/${post.postId}/comments`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          content: newComment,  // Отправляем только content, commentId будет генерироваться на сервере
-          postId: post.postId,  // Привязываем комментарий к посту
-          userId: currentUser.id,
-        }),
-      });
-
-      if (response.ok) {
-        const addedComment = await response.json();
-        setComments((prevComments) => [...prevComments, addedComment]); // Обновляем комментарии
-        setNewComment(""); // Очистить поле ввода
-        setIsCommenting(false); // Скрыть поле ввода после отправки
-      } else {
-        console.error("Ошибка при добавлении комментария");
-      }
-    } catch (error) {
-      console.error("Ошибка при добавлении комментария:", error);
     }
   };
 
@@ -114,36 +73,12 @@ const PostCard = ({ post, onEdit, onDelete }) => {
       <div className="post-actions">
         <FaRegHeart className="like-icon" onClick={handleLike} />
         <span>{likesCount}</span>
-        <FaRegComment className="comment-icon" onClick={() => setIsCommenting(!isCommenting)} />
+        <FaRegComment className="comment-icon" />
         <FaShareAlt className="share-icon" />
       </div>
 
-      {/* Форма добавления комментариев */}
-      {isCommenting && (
-        <div className="add-comment">
-          <textarea
-            value={newComment}
-            onChange={(e) => setNewComment(e.target.value)}
-            placeholder="Напишите комментарий..."
-          />
-          <button onClick={handleAddComment}>Отправить</button>
-        </div>
-      )}
-
-      {/* Отображение комментариев */}
-      <div className="comments-section">
-        {Array.isArray(comments) && comments.length > 0 ? (
-          comments.map((comment) => (
-            <div key={comment.commentId} className="comment">
-              <div className="comment-author">{comment.authorName}</div>
-              <div className="comment-content">{comment.content}</div>
-              <div className="comment-date">{new Date(comment.createdAt).toLocaleDateString()}</div>
-            </div>
-          ))
-        ) : (
-          <p>Комментариев нет.</p>
-        )}
-      </div>
+      {/* Подключаем компонент Comments */}
+      <Comments postId={post.postId} currentUser={currentUser} />
 
       {/* Отображаем кнопки редактирования и удаления только если currentUser существует и текущий пользователь является автором поста */}
       {isPostOwner && !isEditing && (
