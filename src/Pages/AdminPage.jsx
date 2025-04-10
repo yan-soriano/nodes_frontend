@@ -1,41 +1,81 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import '../Styles/AdminPage.css';
 
 const AdminPage = () => {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [successMessage, setSuccessMessage] = useState(null);
+
+  useEffect(() => {
+    const fetchUsers = async () => {
+      const response = await fetch('http://localhost:8080/api/admin/users');
+      const data = await response.json();
+      setUsers(data);
+      setLoading(false);
+    };
+
+    fetchUsers();
+  }, []);
+
+  const handleChangeRole = async (userId, currentRole) => {
+    const newRole = currentRole === 'USER' ? 'MODERATOR' : 'USER';
+    const response = await fetch(`http://localhost:8080/api/admin/users/${userId}/role`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ role: newRole }),
+    });
+
+    if (response.ok) {
+      // Обновляем состояние пользователей с новой ролью
+      setUsers(prevUsers =>
+        prevUsers.map(user =>
+          user.id === userId ? { ...user, role: newRole } : user
+        )
+      );
+      setSuccessMessage('Роль пользователя успешно изменена');
+    }
+  };
+
+  if (loading) {
+    return <div>Загрузка...</div>;
+  }
+
   return (
-    <div className="admin-page">
-      <header className="admin-header">
-        <h1>Admin Dashboard</h1>
-        <nav className="admin-nav">
-          <ul>
-            <li><a href="#users">Manage Users</a></li>
-            <li><a href="#posts">Manage Posts</a></li>
-            <li><a href="#roles">Manage Roles</a></li>
-          </ul>
-        </nav>
-      </header>
-      
-      <div className="admin-content">
-        <section id="users" className="admin-section">
-          <h2>Manage Users</h2>
-          <p>Here you can view and manage all users.</p>
-          {/* Table or list of users will go here */}
-        </section>
+    <div>
+      <h1>Управление пользователями</h1>
 
-        <section id="posts" className="admin-section">
-          <h2>Manage Posts</h2>
-          <p>Here you can view and manage all posts.</p>
-          {/* Table or list of posts will go here */}
-        </section>
+      {successMessage && <div className="success-message">{successMessage}</div>}
 
-        <section id="roles" className="admin-section">
-          <h2>Manage Roles</h2>
-          <p>Here you can assign or change user roles.</p>
-          {/* Form or table to manage roles will go here */}
-        </section>
-      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Имя</th>
+            <th>Роль</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody>
+          {users
+            .filter(user => user.role === 'USER' || user.role === 'MODERATOR')
+            .map(user => (
+              <tr key={user.id}>
+                <td>{user.name}</td>
+                <td>{user.role}</td>
+                <td className="role-actions">
+                  {user.role !== 'ADMIN' && (
+                    <button onClick={() => handleChangeRole(user.id, user.role)}>
+                      Сменить роль
+                    </button>
+                  )}
+                </td>
+              </tr>
+            ))}
+        </tbody>
+      </table>
     </div>
   );
-}
+};
 
 export default AdminPage;
