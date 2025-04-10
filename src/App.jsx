@@ -10,6 +10,7 @@ import ChatsPage from "./Pages/ChatsPage";
 import ProfilePage from "./Pages/ProfilePage";
 import SettingsPage from "./Pages/SettingsPage";
 import AdminPage from "./Pages/AdminPage";
+import ModeratorPage from "./Pages/ModeratorPage";
 
 export default function App() {
   return (
@@ -74,6 +75,8 @@ export default function App() {
           />
 
           <Route path="/admin" element={<AdminPage />} />
+
+          <Route path="/moderator" element={<ModeratorPage />} />
 
           {/* Фолбэк: редирект на /login */}
           <Route path="*" element={<Navigate to="/login" replace />} />
