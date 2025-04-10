@@ -33,10 +33,10 @@ export default function ModalPost({ onClose }) {
 
       if (!response.ok) throw new Error("Ошибка при отправке поста");
 
-      const result = await response.text(); // 👈 если backend возвращает обычный текст
+      const result = await response.text(); 
       console.log("✅ Пост отправлен:", result);
       
-      alert("✅ Пост успешно опубликован!"); // 👈 уведомление
+      alert("✅ Пост успешно опубликован!"); 
       onClose(); // закрытие окна
     } catch (err) {
       console.error("❌ Ошибка при публикации:", err);

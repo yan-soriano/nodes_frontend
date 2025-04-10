@@ -148,7 +148,7 @@
 
 .password::placeholder { 
   color: #8BB9E0;
-  opacity: 1; /* Полностью видимый цвет */
+  opacity: 1; 
 }
 
 

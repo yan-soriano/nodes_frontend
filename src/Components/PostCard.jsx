@@ -4,48 +4,48 @@ import { useSelector } from "react-redux";
 import "../Styles/PostCard.css";
 
 const PostCard = ({ post, onEdit, onDelete }) => {
-  const currentUser = useSelector((state) => state.auth.user); // Получаем текущего пользователя из Redux
+  const currentUser = useSelector((state) => state.auth.user); 
 
-  // Логируем данные для отладки
+  
   console.log("Текущий пользователь:", currentUser);
   console.log("Пост:", post);
 
-  // Сравниваем имя текущего пользователя с автором поста
+  
   const isPostOwner = currentUser && post.authorName === currentUser.name;
 
-  // Состояние для редактирования контента
+  
   const [isEditing, setIsEditing] = useState(false);
   const [updatedContent, setUpdatedContent] = useState(post.content);
 
-  // Состояние для лайков
+  
   const [likesCount, setLikesCount] = useState(post.likesCount);
 
-  // Переключить режим редактирования
+  
   const handleEditToggle = () => {
     setIsEditing(!isEditing);
   };
 
-  // Обновить контент поста
+  
   const handleUpdateContent = () => {
     if (currentUser) {
       console.log(`Передаем на редактирование: ID поста ${post.postId}, новый контент: ${updatedContent}`);
-      onEdit(post.postId, updatedContent, currentUser.id); // Передаем ID пользователя и новый контент
+      onEdit(post.postId, updatedContent, currentUser.id); 
     }
     setIsEditing(false);
   };
 
-  // Обработчик лайков
+  
   const handleLike = async () => {
     try {
       const response = await fetch(`http://localhost:8080/api/posts/${post.postId}/like`, {
-        method: "PATCH",
+        method: "PUT", 
         headers: {
-          "Content-Type": "application/json", // Убираем токен
+          "Content-Type": "application/json", 
         },
       });
 
       if (response.ok) {
-        setLikesCount(likesCount + 1); // Увеличиваем количество лайков локально
+        setLikesCount(likesCount + 1); 
       } else {
         console.error("Ошибка при обновлении лайков");
       }

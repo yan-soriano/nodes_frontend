@@ -18,11 +18,11 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.3); /* Черный прозрачный слой */
-  z-index: 1; /* Поднимаем затемнение выше фона */
+  background: rgba(0, 0, 0, 0.3); 
+  z-index: 1; 
 }
 
-/* Чтобы текст и элементы были выше затемнения */
+
 .container * {
   position: relative;
   z-index: 2;

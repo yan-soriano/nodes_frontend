@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
-import PostCard from "./PostCard"; // Импортируем компонент PostCard
+import PostCard from "./PostCard"; 
 
 export default function Feed() {
   const [posts, setPosts] = useState([]);
-  const [error, setError] = useState(null); // Состояние для ошибок
+  const [error, setError] = useState(null); 
 
-  // Запрос на получение постов
+  
   useEffect(() => {
     const fetchPosts = async () => {
       try {
@@ -22,7 +22,7 @@ export default function Feed() {
     fetchPosts();
   }, []);
 
-  // Функция для редактирования поста
+  
   const handleEditPost = async (postId, updatedContent, authorId) => {
     console.log(`Редактирование поста с ID: ${postId}, Новый контент: ${updatedContent}, Автор ID: ${authorId}`);
 
@@ -33,14 +33,14 @@ export default function Feed() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          authorId: authorId,  // Используем ID авторизованного пользователя из Redux
+          authorId: authorId,  
           content: updatedContent,
         }),
       });
 
       if (response.ok) {
         console.log("✅ Пост обновлен успешно");
-        // Обновить пост в UI
+        
         setPosts(posts.map(post => post.postId === postId ? { ...post, content: updatedContent } : post));
       } else {
         console.error("❌ Ошибка при обновлении поста");
@@ -50,7 +50,7 @@ export default function Feed() {
     }
   };
 
-  // Функция для удаления поста
+  
   const handleDeletePost = async (postId) => {
     console.log(`Удаление поста с ID: ${postId}`);
 
@@ -64,7 +64,7 @@ export default function Feed() {
 
       if (response.ok) {
         console.log("✅ Пост удален успешно");
-        // Удалить пост из UI
+        
         setPosts(posts.filter(post => post.postId !== postId));
       } else {
         console.error("❌ Ошибка при удалении поста");

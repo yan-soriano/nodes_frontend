@@ -116,7 +116,7 @@
 
 .email::placeholder { 
   color: #8BB9E0;
-  opacity: 1; /* Полностью видимый цвет */
+  opacity: 1; 
 }
 
 
@@ -148,7 +148,7 @@
 
 .nickname::placeholder { 
   color: #8BB9E0;
-  opacity: 1; /* Полностью видимый цвет */
+  opacity: 1; 
 }
 
 .password {
@@ -179,7 +179,7 @@
   
 .password::placeholder { 
     color: #8BB9E0;
-    opacity: 1; /* Полностью видимый цвет */
+    opacity: 1; 
   }
 
 .checkbox {
