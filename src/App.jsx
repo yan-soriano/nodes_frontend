@@ -74,9 +74,23 @@ export default function App() {
             }
           />
 
-          <Route path="/admin" element={<AdminPage />} />
+          <Route 
+            path="/admin"  
+            element={
+              <ProtectedRoute>
+                <AdminPage />
+              </ProtectedRoute>
+            } 
+          />
 
-          <Route path="/moderator" element={<ModeratorPage />} />
+          <Route 
+            path="/moderator"  
+            element={
+              <ProtectedRoute>
+                <ModeratorPage />
+              </ProtectedRoute>
+            } 
+          />
 
           {/* Фолбэк: редирект на /login */}
           <Route path="*" element={<Navigate to="/login" replace />} />

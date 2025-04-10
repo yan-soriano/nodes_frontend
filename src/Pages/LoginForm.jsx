@@ -44,6 +44,8 @@ export default function LoginForm() {
         navigate("/main");
       } else if (userData.role === "ADMIN") {
         navigate("/admin");
+      } else if (userData.role === "MODERATOR") {
+        navigate("/moderator");
       } else {
         throw new Error("Unknown role");
       }
