@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import "../Styles/ModeratorPage.css"
 
 const PostList = () => {
   const [posts, setPosts] = useState([]);
