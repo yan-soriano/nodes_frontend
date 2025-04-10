@@ -86,7 +86,7 @@ export default function App() {
           <Route 
             path="/moderator"  
             element={
-              <ProtectedRoute allowedRoles={['MODERATOR']}>
+              <ProtectedRoute allowedRoles={['MODERATOR', 'ADMIN']}>
                 <ModeratorPage />
               </ProtectedRoute>
             } 

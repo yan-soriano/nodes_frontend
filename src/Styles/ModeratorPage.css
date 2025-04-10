@@ -13,14 +13,6 @@ h1 {
   font-size: 2rem;
 }
 
-.error-message,
-.loading-message {
-  color: red;
-  font-weight: bold;
-  margin-top: 20px;
-  text-align: center;
-}
-
 ul {
   list-style: none;
   padding: 0;
@@ -63,10 +55,6 @@ button {
   border-radius: 5px;
   transition: background-color 0.3s ease;
   font-size: 1rem;
-}
-
-button:hover {
-  background-color: #c0392b;
 }
 
 button:focus {
