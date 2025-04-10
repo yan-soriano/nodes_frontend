@@ -9,6 +9,7 @@ import SearchPage from "./Pages/SearchPage";
 import ChatsPage from "./Pages/ChatsPage";
 import ProfilePage from "./Pages/ProfilePage";
 import SettingsPage from "./Pages/SettingsPage";
+import AdminPage from "./Pages/AdminPage";
 
 export default function App() {
   return (
@@ -71,6 +72,8 @@ export default function App() {
               </ProtectedRoute>
             }
           />
+
+          <Route path="/admin" element={<AdminPage />} />
 
           {/* Фолбэк: редирект на /login */}
           <Route path="*" element={<Navigate to="/login" replace />} />
