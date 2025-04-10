@@ -37,7 +37,7 @@ export default function ModalPost({ onClose }) {
       console.log("✅ Пост отправлен:", result);
       
       alert("✅ Пост успешно опубликован!"); 
-      onClose(); // закрытие окна
+      onClose(); 
     } catch (err) {
       console.error("❌ Ошибка при публикации:", err);
       alert("❌ Не удалось опубликовать пост.");
