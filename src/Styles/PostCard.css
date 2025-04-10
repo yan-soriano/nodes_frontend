@@ -65,4 +65,28 @@
     width: 20px;
     height: 20px;
   }
-  
+  /* Стили для новых кнопок */
+.post-actions-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.edit-btn,
+.delete-btn {
+  background-color: transparent;
+  border: 1px solid #ccc;
+  color: #ccc;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+  background-color: #1da1f2;
+  color: white;
+  border-color: #1da1f2;
+}
