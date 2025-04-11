@@ -1,18 +1,45 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 const Comment = ({ comment, currentUser, handleEditComment, handleDeleteComment }) => {
-  console.log(`Проверка данных комментария:`, comment);
+  const [authorName, setAuthorName] = useState("Загрузка...");
+
+  useEffect(() => {
+    
+    const userId = comment.user?.id || comment.userId;
+
+    const fetchAuthorName = async () => {
+      try {
+        const response = await fetch(`http://localhost:8080/api/users/${userId}`);
+        if (!response.ok) throw new Error("Ошибка при получении имени пользователя");
+        const userData = await response.json();
+        setAuthorName(userData.name);
+      } catch (error) {
+        console.error("Ошибка при загрузке имени автора комментария:", error);
+        setAuthorName("Неизвестный пользователь");
+      }
+    };
+
+    if (userId) {
+      fetchAuthorName();
+    }
+  }, [comment.user?.id, comment.userId]);
 
   return (
     <div key={comment.commentId} className="comment">
       <div className="comment-author">
-        {/* Имя пользователя */}
-        {comment.authorName || currentUser.name}
+        {authorName}
 
         {/* Кнопки редактирования и удаления */}
-        {comment.user.id === currentUser.id && (
+        {currentUser?.id === (comment.user?.id || comment.userId) && (
           <div className="comment-actions">
-            <button onClick={() => handleEditComment(comment.commentId, prompt("Edit comment:", comment.content))}>
+            <button
+              onClick={() =>
+                handleEditComment(
+                  comment.commentId,
+                  prompt("Edit comment:", comment.content)
+                )
+              }
+            >
               Редактировать
             </button>
             <button onClick={() => handleDeleteComment(comment.commentId)}>
@@ -22,7 +49,9 @@ const Comment = ({ comment, currentUser, handleEditComment, handleDeleteComment 
         )}
       </div>
       <div className="comment-content">{comment.content}</div>
-      <div className="comment-date">{new Date(comment.createdAt).toLocaleDateString()}</div>
+      <div className="comment-date">
+        {new Date(comment.createdAt).toLocaleDateString()}
+      </div>
     </div>
   );
 };
