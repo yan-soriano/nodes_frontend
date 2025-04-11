@@ -34,13 +34,13 @@ export default function ModalPost({ onClose }) {
       if (!response.ok) throw new Error("Ошибка при отправке поста");
 
       const result = await response.text(); 
-      console.log("✅ Пост отправлен:", result);
+      console.log("Пост отправлен:", result);
       
-      alert("✅ Пост успешно опубликован!"); 
+      alert("Пост успешно опубликован!"); 
       onClose(); 
     } catch (err) {
-      console.error("❌ Ошибка при публикации:", err);
-      alert("❌ Не удалось опубликовать пост.");
+      console.error("Ошибка при публикации:", err);
+      alert("Не удалось опубликовать пост.");
     }
   };
 

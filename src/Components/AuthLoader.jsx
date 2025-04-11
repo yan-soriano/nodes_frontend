@@ -11,9 +11,9 @@ export default function AuthLoader({ children }) {
       try {
         const parsedUser = JSON.parse(user);
         dispatch(setUser(parsedUser));
-        console.log("✅ Restored user from localStorage:", parsedUser);
+        console.log("Restored user from localStorage:", parsedUser);
       } catch (err) {
-        console.error("❌ Failed to parse user from localStorage:", err);
+        console.error("Failed to parse user from localStorage:", err);
       }
     }
   }, [dispatch]);

@@ -12,10 +12,10 @@ export default function Feed() {
         const response = await fetch("http://localhost:8080/api/posts");
         const data = await response.json();
         setPosts(data);
-        console.log("✅ Посты загружены:", data);
+        console.log("Посты загружены:", data);
       } catch (error) {
         setError("Не удалось загрузить посты. Попробуйте снова позже.");
-        console.error("❌ Ошибка при загрузке постов:", error);
+        console.error("Ошибка при загрузке постов:", error);
       }
     };
 
@@ -43,7 +43,7 @@ export default function Feed() {
         
         setPosts(posts.map(post => post.postId === postId ? { ...post, content: updatedContent } : post));
       } else {
-        console.error("❌ Ошибка при обновлении поста");
+        console.error("Ошибка при обновлении поста");
       }
     } catch (error) {
       console.error("Ошибка при обновлении поста:", error);
@@ -67,7 +67,7 @@ export default function Feed() {
         
         setPosts(posts.filter(post => post.postId !== postId));
       } else {
-        console.error("❌ Ошибка при удалении поста");
+        console.error("Ошибка при удалении поста");
       }
     } catch (error) {
       console.error("Ошибка при удалении поста:", error);

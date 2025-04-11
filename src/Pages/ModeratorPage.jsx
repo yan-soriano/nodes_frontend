@@ -7,8 +7,8 @@ const PostList = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Загрузка данных с сервера
-    fetch('http://localhost:8080/api/posts')  // Здесь замените на ваш URL API
+    
+    fetch('http://localhost:8080/api/posts')  
       .then(response => {
         if (!response.ok) {
           throw new Error('Ошибка при загрузке данных');
@@ -23,7 +23,7 @@ const PostList = () => {
         setError(error);
         setLoading(false);
       });
-  }, []);  // Зависимость пустая, чтобы запрос выполнялся только один раз при монтировании
+  }, []);  
 
   const handleDelete = (postId) => {
     if (window.confirm('Вы уверены, что хотите удалить этот пост?')) {
@@ -34,7 +34,7 @@ const PostList = () => {
           if (!response.ok) {
             throw new Error('Ошибка при удалении поста');
           }
-          setPosts(posts.filter(post => post.postId !== postId));  // Убираем удаленный пост из списка
+          setPosts(posts.filter(post => post.postId !== postId));  
         })
         .catch(error => {
           console.error('Ошибка при удалении:', error);

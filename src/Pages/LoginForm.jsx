@@ -33,13 +33,13 @@ export default function LoginForm() {
       }
 
       const userData = await response.json();
-      console.log("✅ userData from backend:", userData);
+      console.log("userData from backend:", userData);
 
-      // Сохраняем пользователя в Redux
+      
       dispatch(setUser(userData));
-      console.log("✅ Dispatched setUser!");
+      console.log("Dispatched setUser!");
 
-      // Проверяем роль и перенаправляем
+      
       if (userData.role === "USER") {
         navigate("/main");
       } else if (userData.role === "ADMIN") {

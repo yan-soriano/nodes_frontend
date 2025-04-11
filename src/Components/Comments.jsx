@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
-import Comment from "./Comment"; // Импортируем новый компонент для комментариев
-import "../Styles/Comments.css"; // Импортируем CSS файл для комментариев
+import Comment from "./Comment"; 
+import "../Styles/Comments.css"; 
 
 const Comments = ({ postId }) => {
-  const currentUser = useSelector((state) => state.auth.user); // Получаем данные о текущем пользователе из Redux
-  const [newComment, setNewComment] = useState(""); // Состояние для нового комментария
-  const [comments, setComments] = useState([]); // Состояние для списка комментариев
-  const [isCommenting, setIsCommenting] = useState(false); // Состояние для отображения формы комментариев
+  const currentUser = useSelector((state) => state.auth.user); 
+  const [newComment, setNewComment] = useState(""); 
+  const [comments, setComments] = useState([]); 
+  const [isCommenting, setIsCommenting] = useState(false); 
 
-  // Загружаем комментарии при монтировании компонента
+  
   useEffect(() => {
     const fetchComments = async () => {
       try {

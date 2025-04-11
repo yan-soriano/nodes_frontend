@@ -9,10 +9,5 @@ export default function ProtectedRoute({ children, allowedRoles }) {
     return <Navigate to="/login" replace />;
   }
 
-  // Если роль пользователя не соответствует разрешённым ролям
-  if (allowedRoles && !allowedRoles.includes(user.role)) {
-    return <Navigate to="/" replace />; // Перенаправление на страницу "не авторизован"
-  }
-
   return children;
 }
