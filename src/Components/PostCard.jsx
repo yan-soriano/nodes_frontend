@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FaRegHeart, FaRegComment, FaShareAlt } from "react-icons/fa";
 import { useSelector } from "react-redux";
-import Comments from "./Comments"; // Импортируем компонент комментариев
+import Comments from "./Comments"; 
 import "../Styles/PostCard.css";
 
 const PostCard = ({ post, onEdit, onDelete }) => {
