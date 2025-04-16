@@ -28,7 +28,7 @@ const AdminPage = () => {
     });
 
     if (response.ok) {
-      // Обновляем состояние пользователей с новой ролью
+      
       setUsers(prevUsers =>
         prevUsers.map(user =>
           user.id === userId ? { ...user, role: newRole } : user

@@ -17,13 +17,13 @@ const Comments = ({ postId }) => {
         if (response.ok) {
           const data = await response.json();
   
-          // Добавляем currentUser.id в каждый комментарий как user_id
+          
           const commentsWithUserId = data.map(comment => ({
             ...comment,
-            currentUserId: currentUser.id, // Используем currentUser.id
+            currentUserId: currentUser.id, 
           }));
   
-          setComments(commentsWithUserId); // Обновляем состояние
+          setComments(commentsWithUserId);
         } else {
           console.error("Ошибка при загрузке комментариев:", response.statusText);
         }
@@ -34,11 +34,11 @@ const Comments = ({ postId }) => {
   
     fetchComments();
   }, [postId, currentUser.id]);
-   // Зависимости: postId и currentUser.id
+   
 
-  // Функция для отправки нового комментария
+  
   const handleAddComment = async () => {
-    if (!newComment.trim()) return; // Проверка на пустой комментарий
+    if (!newComment.trim()) return; 
 
     try {
       console.log(`Добавляем новый комментарий: ${newComment}`);
@@ -48,21 +48,21 @@ const Comments = ({ postId }) => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          content: newComment, // Текст комментария
-          postId, // Идентификатор поста
-          userId: currentUser.id, // Идентификатор пользователя (из Redux)
+          content: newComment, 
+          postId, 
+          userId: currentUser.id, 
         }),
       });
 
       if (response.ok) {
-        const addedComment = await response.json(); // Получаем добавленный комментарий
+        const addedComment = await response.json(); 
         console.log("Добавлен новый комментарий:", addedComment);
         setComments((prevComments) => [
           ...prevComments,
-          { ...addedComment, currentUserId: currentUser.id }, // Добавляем currentUserId
+          { ...addedComment, currentUserId: currentUser.id }, 
         ]);
-        setNewComment(""); // Очищаем поле ввода
-        setIsCommenting(false); // Скрываем форму комментариев
+        setNewComment(""); 
+        setIsCommenting(false); 
       } else {
         console.error("Ошибка при добавлении комментария:", response.statusText);
       }
@@ -81,7 +81,7 @@ const Comments = ({ postId }) => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          content: updatedContent, // Обновленный текст комментария
+          content: updatedContent, 
         }),
       });
 
@@ -133,7 +133,7 @@ const Comments = ({ postId }) => {
         <div className="add-comment">
           <textarea
             value={newComment}
-            onChange={(e) => setNewComment(e.target.value)} // Обновление текста комментария
+            onChange={(e) => setNewComment(e.target.value)} 
             placeholder="Напишите комментарий..."
           />
           <button onClick={handleAddComment}>Отправить</button>
