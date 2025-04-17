@@ -19,6 +19,7 @@ export default function SignUpForm() {
       name: name,
       password: password
     };
+    //если вы на локалке, то поменяйте запрос на этот fetch("http://localhost:8080/api/auth/register")
 
     try {
       const response = await fetch("https://nodes-backend-i5r0.onrender.com/api/auth/register", {
