@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from "react"; 
 import { Link } from "react-router-dom";
 import styles from "../Styles/SignUpForm.module.css";
 
@@ -21,7 +21,7 @@ export default function SignUpForm() {
     };
 
     try {
-      const response = await fetch("http://localhost:8080/api/auth/register", {
+      const response = await fetch("https://nodes-backend-i5r0.onrender.com/api/auth/register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
