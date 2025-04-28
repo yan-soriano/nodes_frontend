@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import Comment from "./Comment"; 
 import "../Styles/Comments.css"; 
+import {FaRegComment} from "react-icons/fa";
 
 const Comments = ({ postId }) => {
   const currentUser = useSelector((state) => state.auth.user); 
@@ -125,7 +126,7 @@ const Comments = ({ postId }) => {
   return (
     <div className="comments-section">
       <div className="post-actions">
-        <button onClick={() => setIsCommenting(!isCommenting)}>Добавить комментарий</button>
+        <button className="post-buttons" type="comment" onClick={() => setIsCommenting(!isCommenting)}><FaRegComment size={25} color="#fff"/></button>
       </div>
 
       {/* Форма добавления комментариев */}

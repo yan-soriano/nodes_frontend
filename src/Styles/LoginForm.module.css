@@ -8,20 +8,12 @@
     border-radius: 46px;
     border-width: 1px;
     
-    background: #8080804D;
-    background-blend-mode: luminosity;
-  
-    border: 1px solid;
-    border-image-source: linear-gradient(
-      156.52deg, 
-      rgba(255, 255, 255, 0.4) 2.12%, 
-      rgba(255, 255, 255, 0.0001) 39%, 
-      rgba(255, 255, 255, 0.0001) 54.33%, 
-      rgba(255, 255, 255, 0.1) 93.02%
-    );
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
   
     backdrop-filter: blur(100px);
   }
+  
 
   .sign {
     position: absolute;
@@ -74,7 +66,7 @@
   height: 46px;
   border-radius: 100px;
 
-  background: var(--Miscellaneous-Sidebar-Text---Selected, rgba(0, 122, 255, 1));
+  background: #1C1C1C;
   
   font-family: 'SF Pro', sans-serif;
   font-weight: 540;
@@ -115,7 +107,7 @@
 }
 
 .email::placeholder { 
-  color: #8BB9E0;
+  color: rgba(255, 255, 255, 0.3);
   opacity: 1; /* Полностью видимый цвет */
 }
 
@@ -147,7 +139,7 @@
 }
 
 .password::placeholder { 
-  color: #8BB9E0;
+  color: rgba(255, 255, 255, 0.3);
   opacity: 1; 
 }
 
@@ -190,7 +182,7 @@
   vertical-align: middle;
   text-decoration: none;
 
-  color: #8BB9E0;
+  color: rgba(255, 255, 255, 0.3);
 }  
 
 .reg {
@@ -209,7 +201,7 @@
   vertical-align: middle;
   text-decoration: none;
 
-  color: #8BB9E0;
+  color: rgba(255, 255, 255, 0.3);
 }
 
 

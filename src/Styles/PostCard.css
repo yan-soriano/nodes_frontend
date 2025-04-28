@@ -1,19 +1,20 @@
 /* src/Styles/PostCard.css */
 
 .post-card {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: white;
-    border-radius: 16px;
-    padding: 30px; /* Увеличиваем отступы для большего размера */
-    backdrop-filter: blur(10px);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    height: auto; /* Устанавливаем динамическую высоту */
+    width: 826px;
+    border-radius: 34px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    box-sizing: border-box;
+    transition: transform 0.2s ease;
+    height: auto; 
   }
   
   .post-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
   }
   
   .post-header {
@@ -24,6 +25,7 @@
   }
   
   .post-header img {
+    margin-top: -10px;
     border-radius: 50%;
     width: 50px;
     height: 50px;
@@ -35,37 +37,54 @@
   }
   
   .post-date {
+    margin-top: 5px;
     font-size: 1.1em;
     color: #bbb;
   }
   
   .post-content {
-    font-size: 1.2em; /* Увеличиваем размер шрифта */
-    line-height: 1.8; /* Увеличиваем межстрочный интервал */
+    margin-top: -25px;
+    margin-left: 65px;
+    font-family: 'SF Pro Text', sans-serif;
+    font-weight: 500;
+    font-size: 19px;
+    line-height: 23px;
+    letter-spacing: 0px;
+    color: #fff;
   }
   
   .post-actions {
+    margin-top: 20px;
+    margin-left: 32px;
+    width: 182px;
+    height: 50px;
     display: flex;
-    gap: 15px;
-    margin-top: 15px;
+    gap: 18px;
   }
   
-  .post-actions svg {
+  .post-buttons {
+    all: unset;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    transition: color 0.3s ease;
-  }
+    border-style: none;
+    background: rgba(255, 255, 255, 0.07);
+    background-blend-mode: color-dodge;
+    background: rgba(94, 94, 94, 0.18);
+    border-radius: 50%;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+button[type="send"] {
+  margin-left: 40px;
+}
+.post-buttons:hover {
+  background: rgba(255, 255, 255, 0.1); 
+  transform: scale(1.05); 
+}
   
-  .post-actions svg:hover {
-    color: #1da1f2; /* Синий цвет для активных иконок */
-  }
-  
-  .post-actions .like-icon,
-  .post-actions .comment-icon,
-  .post-actions .share-icon {
-    width: 20px;
-    height: 20px;
-  }
-  /* Стили для новых кнопок */
 .post-actions-buttons {
   display: flex;
   gap: 10px;

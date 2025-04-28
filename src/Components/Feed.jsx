@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import PostCard from "./PostCard"; 
+import '../Styles/Main.css'
 
 export default function Feed() {
   const [posts, setPosts] = useState([]);

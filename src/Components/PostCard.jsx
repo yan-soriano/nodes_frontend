@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { FaRegHeart, FaRegComment, FaShareAlt } from "react-icons/fa";
+import { FaRegHeart, FaRegComment } from "react-icons/fa";
 import { useSelector } from "react-redux";
+import { LuSend } from "react-icons/lu";
 import Comments from "./Comments"; 
 import "../Styles/PostCard.css";
 
@@ -71,10 +72,10 @@ const PostCard = ({ post, onEdit, onDelete }) => {
       )}
 
       <div className="post-actions">
-        <FaRegHeart className="like-icon" onClick={handleLike} />
         <span>{likesCount}</span>
-        <FaRegComment className="comment-icon" />
-        <FaShareAlt className="share-icon" />
+        <button className="post-buttons"><FaRegHeart size={25} color="#fff" onClick={handleLike} /></button>
+        
+        <button className="post-buttons" type="send"><LuSend size={25} color="#fff"   /></button>
       </div>
 
       {/* Подключаем компонент Comments */}

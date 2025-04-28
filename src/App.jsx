@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Login from "./Pages/Login";
 import SignUp from "./Pages/SignUp";
 import ProtectedRoute from "./Components/ProtectedRoute";
@@ -11,10 +11,24 @@ import ProfilePage from "./Pages/ProfilePage";
 import SettingsPage from "./Pages/SettingsPage";
 import AdminPage from "./Pages/AdminPage";
 import ModeratorPage from "./Pages/ModeratorPage";
+import TabBar from './TabBar'
 
-export default function App() {
+function App() {
   return (
     <Router>
+      <AppRoutes />
+    </Router>
+  );
+}
+
+function AppRoutes() {
+  
+  const location = useLocation(); 
+  const isLoginPage = location.pathname === '/login';
+  const isSignUpPage = location.pathname === '/signUp';
+
+  return (
+    <div className="app">
       <AuthLoader>
         <Routes>
           {/* Редирект с корня на /login */}
@@ -95,7 +109,10 @@ export default function App() {
           {/* Фолбэк: редирект на /login */}
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
+        {!isLoginPage && !isSignUpPage && <TabBar />}
       </AuthLoader>
-    </Router>
+    </div>
   );
 }
+
+export default App;

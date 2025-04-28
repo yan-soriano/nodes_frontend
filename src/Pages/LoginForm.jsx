@@ -59,7 +59,7 @@ export default function LoginForm() {
     <div className={styles.loginBox}>
       <div className={styles.sign}>Sign in</div>
 
-      <Link to="/SignUp" style={{ display: 'block' }}>
+      <Link to="/signUp" style={{ display: 'block' }}>
         <button className={styles.uborder}>Create new account</button>
       </Link>
 
