@@ -1,4 +1,4 @@
-.modal-overlay {
+.overlay {
     position: fixed;
     top: 0;
     left: 0;
@@ -12,36 +12,15 @@
   }
   
   .modal {
-    background: white;
-    border-radius: 16px;
-    width: 500px;
-    max-width: 90%;
-    padding: 20px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    position: relative;
-    z-index: 1001;
-  }
-  
-  .header {
+    border-radius: 34px;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
     display: flex;
-    justify-content: space-between;
+    flex-direction: row;
+    padding: 10px;
+    gap: 10px;
     align-items: center;
-    font-weight: bold;
-    font-size: 18px;
-    margin-bottom: 10px;
-  }
-  
-  .cancelButton {
-    background: none;
-    border: none;
-    color: #007aff;
-    font-size: 16px;
-    cursor: pointer;
-  }
-  
-  .body {
-    display: flex;
-    gap: 12px;
   }
   
   .avatar {
@@ -51,62 +30,65 @@
     object-fit: cover;
   }
   
-  .inputSection {
-    flex: 1;
-  }
-  
-  .username {
-    font-weight: 500;
-    margin-bottom: 4px;
-    font-size: 14px;
-    color: #444;
-  }
-  
-  .username span {
-    color: gray;
-    font-weight: normal;
-    cursor: pointer;
-  }
-  
   .textarea {
-    width: 100%;
-    min-height: 80px;
-    resize: none;
-    border: none;
-    outline: none;
-    font-size: 16px;
-    margin-top: 6px;
-    margin-bottom: 12px;
-  }
-  
-  .tools {
-    display: flex;
+    all: unset;
+    color: #fff;
+    width: 400px;
+    border-radius: 24px;
+    padding-top: 15px;
+    padding-right: 20px;
+    padding-left: 20px;
+    background: rgba(208, 208, 208, 0.5);
+    background-blend-mode: luminosity;
+    background: rgba(0, 0, 0, 0.1);
+    box-shadow: 1px 1.5px 4px 0px rgba(0, 0, 0, 0.1) inset;
+
+    box-shadow: 1px 1.5px 4px 0px rgba(0, 0, 0, 0.08) inset;
+    
+    box-shadow: 0px -0.5px 1px 0px rgba(255, 255, 255, 0.25) inset;
+    
+    box-shadow: 0px -0.5px 1px 0px rgba(255, 255, 255, 0.3) inset; 
     align-items: center;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-  
-  .tools img {
-    width: 22px;
-    height: 22px;
-    cursor: pointer;
-    opacity: 0.8;
+    justify-content: center;
   }
   
   .publishButton {
-    background-color: #007aff;
-    color: white;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 20px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-style: none;
+    background: rgba(255, 255, 255, 0.07);
+    background-blend-mode: color-dodge;
+    background: rgba(94, 94, 94, 0.18);
+    border-radius: 50%;
     cursor: pointer;
-    font-weight: bold;
-    float: right;
-    transition: background-color 0.3s ease;
+    transition: background 0.3s ease, transform 0.3s ease;
   }
-  
-  .publishButton:disabled {
-    background-color: #ccc;
-    cursor: not-allowed;
-  }
+
+  .publishButton:hover {
+    background: rgba(255, 255, 255, 0.1); 
+    transform: scale(1.05); 
+}
+
+.cancelButton {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-style: none;
+  background: rgba(255, 255, 255, 0.07);
+  background-blend-mode: color-dodge;
+  background: rgba(94, 94, 94, 0.18);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.cancelButton:hover {
+  background: rgba(255, 255, 255, 0.1); 
+  transform: scale(1.05); 
+}
   

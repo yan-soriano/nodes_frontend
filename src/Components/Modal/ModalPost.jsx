@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import styles from "./ModalPost.module.css";
+import { IoMdClose } from "react-icons/io";
+import { MdPublish } from "react-icons/md";
+import profileImg from '../../Images/profile.jpg'
 
 export default function ModalPost({ onClose }) {
   const [text, setText] = useState("");
@@ -47,46 +50,10 @@ export default function ModalPost({ onClose }) {
   return (
     <div className={styles.overlay}>
       <div className={styles.modal}>
-        <div className={styles.header}>
-          <button onClick={onClose} className={styles.cancelButton}>Отмена</button>
-          <h2>Новая ветка</h2>
-        </div>
-
-        <div className={styles.body}>
-          <img src="/avatar.jpg" alt="avatar" className={styles.avatar} />
-          <div className={styles.inputSection}>
-            <div className={styles.username}>
-              {user?.name || "Аноним"} <span>› {new Date().toLocaleDateString("ru-RU")}</span>
-            </div>
-            <textarea
-              className={styles.textarea}
-              placeholder="Что нового?"
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-            />
-            <div className={styles.tools}>
-              <img
-                src="https://cdn-icons-png.flaticon.com/512/1829/1829586.png"
-                alt="img"
-              />
-              <img
-                src="https://cdn-icons-png.flaticon.com/512/727/727269.png"
-                alt="gif"
-              />
-              <img
-                src="https://cdn-icons-png.flaticon.com/512/724/724933.png"
-                alt="attach"
-              />
-            </div>
-            <button
-              className={styles.publishButton}
-              disabled={!text.trim()}
-              onClick={handlePublish}
-            >
-              Опубликовать
-            </button>
-          </div>
-        </div>
+        <img src={profileImg} alt="avatar" className={styles.avatar} />
+        <textarea className={styles.textarea} placeholder="Что нового?" value={text} onChange={(e) => setText(e.target.value)}/>
+        <button className={styles.publishButton} disabled={!text.trim()} onClick={handlePublish}><MdPublish size={40} color='#FFF'/></button>
+        <button onClick={onClose} className={styles.cancelButton}><IoMdClose size={30} color='#FFF'/></button>
       </div>
     </div>
   );
