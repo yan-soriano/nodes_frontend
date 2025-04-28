@@ -3,6 +3,7 @@ import { useSelector } from "react-redux";
 import Comment from "./Comment"; 
 import "../Styles/Comments.css"; 
 import {FaRegComment} from "react-icons/fa";
+import { FaArrowUp } from "react-icons/fa";
 
 const Comments = ({ postId }) => {
   const currentUser = useSelector((state) => state.auth.user); 
@@ -137,7 +138,7 @@ const Comments = ({ postId }) => {
             onChange={(e) => setNewComment(e.target.value)} 
             placeholder="Напишите комментарий..."
           />
-          <button onClick={handleAddComment}>Отправить</button>
+          <button type="add-comment-btn"onClick={handleAddComment}><FaArrowUp size={25} color="#fff" /></button>
         </div>
       )}
 

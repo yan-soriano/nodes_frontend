@@ -72,9 +72,9 @@ const PostCard = ({ post, onEdit, onDelete }) => {
       )}
 
       <div className="post-actions">
-        <span>{likesCount}</span>
-        <button className="post-buttons"><FaRegHeart size={25} color="#fff" onClick={handleLike} /></button>
         
+        <button className="post-buttons" type="like"><FaRegHeart size={25} color="#fff" onClick={handleLike} /></button>
+        <span className="likes-count">{likesCount}</span>
         <button className="post-buttons" type="send"><LuSend size={25} color="#fff"   /></button>
       </div>
 
