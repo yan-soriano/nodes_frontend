@@ -130,18 +130,6 @@ const Comments = ({ postId }) => {
         <button className="post-buttons" type="comment" onClick={() => setIsCommenting(!isCommenting)}><FaRegComment size={25} color="#fff"/></button>
       </div>
 
-      {/* Форма добавления комментариев */}
-      {isCommenting && (
-        <div className="add-comment">
-          <textarea
-            value={newComment}
-            onChange={(e) => setNewComment(e.target.value)} 
-            placeholder="Напишите комментарий..."
-          />
-          <button type="add-comment-btn"onClick={handleAddComment}><FaArrowUp size={25} color="#fff" /></button>
-        </div>
-      )}
-
       {/* Отображение комментариев с использованием компонента Comment */}
       {comments.length > 0 && 
         comments.map((comment) => (
@@ -153,6 +141,18 @@ const Comments = ({ postId }) => {
             handleDeleteComment={handleDeleteComment}
           />
         ))}
+
+        {/* Форма добавления комментариев */}
+        {isCommenting && (
+          <div className="add-comment">
+            <textarea
+              value={newComment}
+              onChange={(e) => setNewComment(e.target.value)} 
+              placeholder="Напишите комментарий..."
+            />
+            <button type="add-comment-btn"onClick={handleAddComment}><FaArrowUp size={25} color="#fff" /></button>
+          </div>
+        )}
     </div>
   );
 };

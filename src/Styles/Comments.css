@@ -67,9 +67,10 @@
   }
 
   .add-comment {
-    width: 650px;
+    width: 680px;
     margin-top: 16px;
-    border-radius: 100px;
+    margin-left: 55px;
+    border-radius: 20px;
     background: rgba(255, 255, 255, 0.1);
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
     display: flex;
@@ -82,7 +83,7 @@
   .add-comment textarea {
     width: 620px;
     height: 45px;
-    border-radius: 56px;
+    border-radius: 15px;
     box-sizing: border-box;
     padding-top: 10px;
     padding-left: 20px;
