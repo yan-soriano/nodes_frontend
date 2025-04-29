@@ -15,10 +15,10 @@
 .posts-container {
   z-index: 2;
   position: absolute;
-  width: 80%;
+  width: 70%;
   top: 100px;
   left: 400px;/* Сдвигаем контейнер немного влево для оптимизации */
-  max-height: calc(100vh - 5px); /* Ограничиваем по высоте, чтобы скролл не мешал */
+  max-height: calc(100vh - 105px); /* Ограничиваем по высоте, чтобы скролл не мешал */
   
   display: flex;
   flex-direction: column;

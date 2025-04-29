@@ -12,7 +12,7 @@ function TabBar() {
     return (
         <div>
             <div className="tab-bar">
-                <Link to="/home" className={`tab-button ${isActive('/home') ? 'active' : ''}`}>
+                <Link to="/main" className={`tab-button ${isActive('/main') ? 'active' : ''}`}>
                     <FaHome size={20} />
                 </Link>
                 <Link to="/search" className={`tab-button ${isActive('/search') ? 'active' : ''}`}>
