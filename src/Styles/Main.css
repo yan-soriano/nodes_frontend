@@ -11,26 +11,14 @@
     align-items: center;
     justify-content: center;
 }
-.nav {
-  position: absolute;
-  top: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: "SF Pro", sans-serif;
-  font-weight: 700;
-  font-size: 28px;
-  text-align: center;
-  color: white;
-  z-index: 2;
-}
 
 .posts-container {
   z-index: 2;
   position: absolute;
-  top: 100px; 
   width: 80%;
+  top: 100px;
   left: 400px;/* Сдвигаем контейнер немного влево для оптимизации */
-  max-height: calc(100vh - 100px); /* Ограничиваем по высоте, чтобы скролл не мешал */
+  max-height: calc(100vh - 5px); /* Ограничиваем по высоте, чтобы скролл не мешал */
   
   display: flex;
   flex-direction: column;

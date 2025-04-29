@@ -46,6 +46,7 @@
   }
 
   .add-comment {
+    width: 650px;
     margin-top: 16px;
     border-radius: 100px;
     background: rgba(255, 255, 255, 0.1);
