@@ -25,32 +25,41 @@ const Comment = ({ comment, currentUser, handleEditComment, handleDeleteComment 
   }, [comment.user?.id, comment.userId]);
 
   return (
-    <div key={comment.commentId} className="comment">
-      <div className="comment-author">
-        {authorName}
+    <div className="comment-cnt-section">
+      <div className="author-container">
+          <img
+              src={"https://abrakadabra.fun/uploads/posts/2021-12/1640528661_1-abrakadabra-fun-p-serii-chelovek-na-avu-1.png"}
+              alt="avatar"
+          />
+          <div className="comment-author">
+              
+              {authorName}
 
-        {/* Кнопки редактирования и удаления */}
-        {currentUser?.id === (comment.user?.id || comment.userId) && (
-          <div className="comment-actions">
-            <button
-              onClick={() =>
-                handleEditComment(
-                  comment.commentId,
-                  prompt("Edit comment:", comment.content)
-                )
-              }
-            >
-              Редактировать
-            </button>
-            <button onClick={() => handleDeleteComment(comment.commentId)}>
-              Удалить
-            </button>
-          </div>
-        )}
-      </div>
-      <div className="comment-content">{comment.content}</div>
-      <div className="comment-date">
-        {new Date(comment.createdAt).toLocaleDateString()}
+              {/* Кнопки редактирования и удаления */}
+              {currentUser?.id === (comment.user?.id || comment.userId) && (
+                <div className="comment-actions">
+                  <button
+                    onClick={() =>
+                      handleEditComment(
+                        comment.commentId,
+                        prompt("Edit comment:", comment.content)
+                      )
+                    }
+                  >
+                    Редактировать
+                  </button>
+                  <button onClick={() => handleDeleteComment(comment.commentId)}>
+                    Удалить
+                  </button>
+                </div>
+              )}
+            </div>
+        </div>
+      <div key={comment.commentId} className="comment">
+        <div className="comment-content">{comment.content}</div>
+        <div className="comment-date">
+          {new Date(comment.createdAt).toLocaleDateString()}
+        </div>
       </div>
     </div>
   );

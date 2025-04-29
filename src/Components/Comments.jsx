@@ -143,7 +143,7 @@ const Comments = ({ postId }) => {
       )}
 
       {/* Отображение комментариев с использованием компонента Comment */}
-      {comments.length > 0 ? (
+      {comments.length > 0 && 
         comments.map((comment) => (
           <Comment
             key={comment.commentId}
@@ -152,10 +152,7 @@ const Comments = ({ postId }) => {
             handleEditComment={handleEditComment}
             handleDeleteComment={handleDeleteComment}
           />
-        ))
-      ) : (
-        <p>Комментариев нет.</p>
-      )}
+        ))}
     </div>
   );
 };

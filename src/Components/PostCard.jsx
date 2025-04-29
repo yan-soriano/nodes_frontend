@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FaRegHeart, FaRegComment } from "react-icons/fa";
+import { FaRegHeart } from "react-icons/fa";
 import { useSelector } from "react-redux";
 import { LuSend } from "react-icons/lu";
 import Comments from "./Comments"; 
