@@ -1,0 +1,87 @@
+.profile {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    border-width: 1px;
+    background:  #1C1C1C;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.profile-form {
+    position: absolute;
+    width: 350px;
+    height: 620px;
+    top: 90px;
+    left: 109px;
+    border-radius: 46px;
+    border-width: 1px;
+    background: rgba(128, 128, 128, 0.3);
+    background-blend-mode: luminosity;
+    border: 1px solid;
+    border-image-source: linear-gradient(156.52deg, rgba(255, 255, 255, 0.4) 2.12%, rgba(255, 255, 255, 0.0001) 39%, rgba(255, 255, 255, 0.0001) 54.33%, rgba(255, 255, 255, 0.1) 93.02%);
+    backdrop-filter: blur(100px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-image {
+    all: unset;
+    width: 350px;
+    height: 310px;
+}
+
+.circle-img {
+    width: 112px;
+    height: 112px;
+    margin-top: -60px;
+}
+
+.nick-name {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 24px;
+    letter-spacing: 0px;
+    text-align: center;
+    vertical-align: middle;
+    color: #fff;
+}
+
+.nickName {
+    font-family: 'SF Compact Rounded', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    vertical-align: middle;
+    color: rgba(255, 255, 255, 0.1);
+    margin-top: -10px;
+}
+
+.profile-btn {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.profile-btn-action {
+    all: unset;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.07);
+    background-blend-mode: color-dodge;
+    background: rgba(94, 94, 94, 0.18);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 50px;
+    padding-right: 50px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
+    color: #fff;
+    cursor: pointer;
+}

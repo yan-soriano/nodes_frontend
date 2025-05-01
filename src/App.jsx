@@ -4,11 +4,9 @@ import SignUp from "./Pages/SignUp";
 import ProtectedRoute from "./Components/ProtectedRoute";
 import AuthLoader from "./Components/AuthLoader"; 
 import Main from "./Pages/Main";
-import CareerPage from "./Pages/CareerPage";
 import SearchPage from "./Pages/SearchPage";
 import ChatsPage from "./Pages/ChatsPage";
-import ProfilePage from "./Pages/ProfilePage";
-import SettingsPage from "./Pages/SettingsPage";
+import Profile from "./Pages/Profile";
 import AdminPage from "./Pages/AdminPage";
 import ModeratorPage from "./Pages/ModeratorPage";
 import TabBar from './TabBar'
@@ -48,14 +46,6 @@ function AppRoutes() {
             }
           />
           <Route
-            path="/career"
-            element={
-              <ProtectedRoute>
-                <CareerPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
             path="/search"
             element={
               <ProtectedRoute>
@@ -75,19 +65,10 @@ function AppRoutes() {
             path="/profile"
             element={
               <ProtectedRoute>
-                <ProfilePage />
+                <Profile />
               </ProtectedRoute>
             }
           />
-          <Route
-            path="/settings"
-            element={
-              <ProtectedRoute>
-                <SettingsPage />
-              </ProtectedRoute>
-            }
-          />
-
           <Route 
             path="/admin"  
             element={
