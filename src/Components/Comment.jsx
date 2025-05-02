@@ -2,59 +2,59 @@ import React, { useEffect, useState } from "react";
 
 const Comment = ({ comment, currentUser, handleEditComment, handleDeleteComment }) => {
   const [authorName, setAuthorName] = useState("Загрузка...");
+  const [avatarPath, setAvatarPath] = useState(null);
 
   useEffect(() => {
-    
     const userId = comment.user?.id || comment.userId;
 
-    const fetchAuthorName = async () => {
+    const fetchAuthorData = async () => {
       try {
         const response = await fetch(`http://localhost:8080/api/users/${userId}`);
-        if (!response.ok) throw new Error("Ошибка при получении имени пользователя");
+        if (!response.ok) throw new Error("Ошибка при получении пользователя");
+
         const userData = await response.json();
         setAuthorName(userData.name);
+        setAvatarPath(userData.avatarPath);
       } catch (error) {
-        console.error("Ошибка при загрузке имени автора комментария:", error);
+        console.error("Ошибка при загрузке данных автора комментария:", error);
         setAuthorName("Неизвестный пользователь");
       }
     };
 
     if (userId) {
-      fetchAuthorName();
+      fetchAuthorData();
     }
   }, [comment.user?.id, comment.userId]);
+
+  const avatarUrl = avatarPath
+    ? `http://localhost:8080${avatarPath}`
+    : "https://abrakadabra.fun/uploads/posts/2021-12/1640528661_1-abrakadabra-fun-p-serii-chelovek-na-avu-1.png";
 
   return (
     <div className="comment-cnt-section">
       <div className="author-container">
-          <img
-              src={"https://abrakadabra.fun/uploads/posts/2021-12/1640528661_1-abrakadabra-fun-p-serii-chelovek-na-avu-1.png"}
-              alt="avatar"
-          />
-          <div className="comment-author">
-              
-              {authorName}
-
-              {/* Кнопки редактирования и удаления */}
-              {currentUser?.id === (comment.user?.id || comment.userId) && (
-                <div className="comment-actions">
-                  <button
-                    onClick={() =>
-                      handleEditComment(
-                        comment.commentId,
-                        prompt("Edit comment:", comment.content)
-                      )
-                    }
-                  >
-                    Редактировать
-                  </button>
-                  <button onClick={() => handleDeleteComment(comment.commentId)}>
-                    Удалить
-                  </button>
-                </div>
-              )}
+        <img src={avatarUrl} alt="avatar" />
+        <div className="comment-author">
+          {authorName}
+          {currentUser?.id === (comment.user?.id || comment.userId) && (
+            <div className="comment-actions">
+              <button
+                onClick={() =>
+                  handleEditComment(
+                    comment.commentId,
+                    prompt("Edit comment:", comment.content)
+                  )
+                }
+              >
+                Редактировать
+              </button>
+              <button onClick={() => handleDeleteComment(comment.commentId)}>
+                Удалить
+              </button>
             </div>
+          )}
         </div>
+      </div>
       <div key={comment.commentId} className="comment">
         <div className="comment-content">{comment.content}</div>
         <div className="comment-date">
