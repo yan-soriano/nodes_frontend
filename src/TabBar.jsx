@@ -1,4 +1,3 @@
-import React, {useState} from "react";
 import "./Styles/TabBar.css"
 import { Link, useLocation } from 'react-router-dom';
 import { FaHome, FaUser, FaSearch,} from 'react-icons/fa';

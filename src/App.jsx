@@ -5,11 +5,11 @@ import ProtectedRoute from "./Components/ProtectedRoute";
 import AuthLoader from "./Components/AuthLoader"; 
 import Main from "./Pages/Main";
 import SearchPage from "./Pages/SearchPage";
-import ChatsPage from "./Pages/ChatsPage";
 import Profile from "./Pages/Profile";
 import AdminPage from "./Pages/AdminPage";
 import ModeratorPage from "./Pages/ModeratorPage";
 import TabBar from './TabBar'
+import Chats from './Pages/Chats'
 
 function App() {
   return (
@@ -57,7 +57,7 @@ function AppRoutes() {
             path="/chats"
             element={
               <ProtectedRoute>
-                <ChatsPage />
+                <Chats />
               </ProtectedRoute>
             }
           />
