@@ -1,0 +1,91 @@
+.search-page {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    background: #1C1C1C;
+    display: flex;
+    justify-content: center;
+    padding-top: 40px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .search-box {
+    width: 500px;
+    background: rgba(128, 128, 128, 0.3);
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(60px);
+    padding: 20px;
+    overflow-y: auto;
+    height: 80vh;
+  }
+  
+  .search-input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    margin-bottom: 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+  }
+  
+  .section-title {
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+  
+  .user-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .user-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+  }
+  
+  .user-info {
+    flex: 1;
+    margin-left: 12px;
+  }
+  
+  .username {
+    font-weight: 600;
+    font-size: 16px;
+    color: white;
+  }
+  
+  .name {
+    font-size: 14px;
+    color: #c0c0c0;
+  }
+  
+  .bio {
+    font-size: 13px;
+    color: #bbb;
+    white-space: pre-wrap;
+  }
+  
+  .followers {
+    font-size: 12px;
+    color: #888;
+  }
+  
+  .follow-btn {
+    all: unset;
+    background: white;
+    color: black;
+    font-weight: bold;
+    padding: 6px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  
