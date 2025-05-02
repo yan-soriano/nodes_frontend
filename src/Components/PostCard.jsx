@@ -4,6 +4,7 @@ import { useSelector } from "react-redux";
 import { LuSend } from "react-icons/lu";
 import Comments from "./Comments"; 
 import "../Styles/PostCard.css";
+import { MdDeleteOutline, MdOutlineEdit } from "react-icons/md";
 
 const PostCard = ({ post, onEdit, onDelete }) => {
   const currentUser = useSelector((state) => state.auth.user);
@@ -84,8 +85,8 @@ const PostCard = ({ post, onEdit, onDelete }) => {
       {/* Отображаем кнопки редактирования и удаления только если currentUser существует и текущий пользователь является автором поста */}
       {isPostOwner && !isEditing && (
         <div className="post-actions-buttons">
-          <button className="edit-btn" onClick={handleEditToggle}>Редактировать</button>
-          <button className="delete-btn" onClick={() => onDelete(post.postId)}>Удалить</button>
+          <button className="edit-btn" onClick={handleEditToggle}><MdOutlineEdit size={24}/></button>
+          <button className="delete-btn" onClick={() => onDelete(post.postId)}><MdDeleteOutline size={24}/></button>
         </div>
       )}
     </div>
