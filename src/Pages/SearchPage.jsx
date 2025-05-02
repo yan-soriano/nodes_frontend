@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import "../Styles/SearchPage.css";
 
 export default function SearchPage() {
@@ -6,9 +7,9 @@ export default function SearchPage() {
   const [recommendedUsers, setRecommendedUsers] = useState([]);
   const [foundUsers, setFoundUsers] = useState([]);
   const [foundPosts, setFoundPosts] = useState([]);
+  const userId = useSelector((state) => state.auth.user?.id); // текущий пользователь
 
   useEffect(() => {
-    // Загружаем рекомендованных при старте
     fetch("http://localhost:8080/api/users")
       .then(res => res.json())
       .then(data => {
@@ -52,7 +53,30 @@ export default function SearchPage() {
     }
   }, [searchTerm]);
 
-  // Безопасное определение массива
+  const handleAddChat = async (user2Id) => {
+    if (!userId || !user2Id || userId === user2Id) return;
+
+    try {
+      const response = await fetch("http://localhost:8080/api/conversations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          user1Id: userId,
+          user2Id: user2Id,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Ошибка создания чата");
+      }
+
+      alert("Чат успешно создан!");
+    } catch (error) {
+      console.error("Ошибка при создании чата:", error);
+      alert("Ошибка создания чата");
+    }
+  };
+
   const displayedUsers = Array.isArray(searchTerm ? foundUsers : recommendedUsers)
     ? (searchTerm ? foundUsers : recommendedUsers)
     : [];
@@ -76,7 +100,6 @@ export default function SearchPage() {
           </p>
         )}
 
-        {/* Список аккаунтов */}
         {displayedUsers.map((user) => (
           <div key={user.id} className="user-card">
             <img
@@ -93,11 +116,17 @@ export default function SearchPage() {
               <div className="username">{user.email}</div>
               <div className="name">{user.name}</div>
             </div>
+
             <button className="follow-btn">Подписаться</button>
+            <button
+              className="follow-btn"
+              onClick={() => handleAddChat(user.id)}
+            >
+              Добавить чат
+            </button>
           </div>
         ))}
 
-        {/* Список постов */}
         {searchTerm && foundPosts.length > 0 && (
           <>
             <p className="section-title">Посты</p>
