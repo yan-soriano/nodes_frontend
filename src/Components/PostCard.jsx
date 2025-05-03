@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import { LuSend } from "react-icons/lu";
 import Comments from "./Comments";
 import "../Styles/PostCard.css";
-import { MdDeleteOutline, MdOutlineEdit } from "react-icons/md";
+import { MdDeleteOutline, MdOutlineEdit, MdOutlineSaveAlt, MdOutlineCancel } from "react-icons/md";
 
 const PostCard = ({ post, onEdit, onDelete }) => {
   const currentUser = useSelector((state) => state.auth.user);
@@ -71,8 +71,8 @@ const PostCard = ({ post, onEdit, onDelete }) => {
       {isEditing ? (
         <div className="post-content">
           <textarea value={updatedContent} onChange={(e) => setUpdatedContent(e.target.value)} />
-          <button onClick={handleUpdateContent}>Сохранить</button>
-          <button onClick={handleEditToggle}>Отменить</button>
+          <button onClick={handleUpdateContent}><MdOutlineSaveAlt /></button>
+          <button onClick={handleEditToggle}><MdOutlineCancel /></button>
         </div>
       ) : (
         <div className="post-content">{post.content}</div>
