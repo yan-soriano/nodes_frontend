@@ -1,4 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { useEffect, useState } from "react";
+import { MdDeleteOutline, MdOutlineEdit } from "react-icons/md";
+import '../Styles/Comments.css'
 
 const Comment = ({ comment, currentUser, handleEditComment, handleDeleteComment }) => {
   const [authorName, setAuthorName] = useState("Загрузка...");
@@ -36,23 +39,6 @@ const Comment = ({ comment, currentUser, handleEditComment, handleDeleteComment 
         <img src={avatarUrl} alt="avatar" />
         <div className="comment-author">
           {authorName}
-          {currentUser?.id === (comment.user?.id || comment.userId) && (
-            <div className="comment-actions">
-              <button
-                onClick={() =>
-                  handleEditComment(
-                    comment.commentId,
-                    prompt("Edit comment:", comment.content)
-                  )
-                }
-              >
-                Редактировать
-              </button>
-              <button onClick={() => handleDeleteComment(comment.commentId)}>
-                Удалить
-              </button>
-            </div>
-          )}
         </div>
       </div>
       <div key={comment.commentId} className="comment">
@@ -60,6 +46,23 @@ const Comment = ({ comment, currentUser, handleEditComment, handleDeleteComment 
         <div className="comment-date">
           {new Date(comment.createdAt).toLocaleDateString()}
         </div>
+        {currentUser?.id === (comment.user?.id || comment.userId) && (
+            <div className="comment-actions">
+              <button className="comment-actions-btn"
+                onClick={() =>
+                  handleEditComment(
+                    comment.commentId,
+                    prompt("Edit comment:", comment.content)
+                  )
+                }
+              >
+              <MdOutlineEdit size={16} />
+              </button>
+              <button className="comment-actions-btn" onClick={() => handleDeleteComment(comment.commentId)}>
+              <MdDeleteOutline size={16} />
+              </button>
+            </div>
+          )}
       </div>
     </div>
   );
