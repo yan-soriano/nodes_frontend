@@ -25,7 +25,7 @@
   padding: 24px;
   box-sizing: border-box;
   transition: transform 0.2s ease;
-  height: 600px;
+  height: 600px; gap: 10px;
 }
 
 .direct {
