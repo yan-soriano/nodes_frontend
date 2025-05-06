@@ -1,30 +1,29 @@
 import React, { useState, useEffect } from "react";
+import ReactDOM from 'react-dom';
 import { useSelector } from "react-redux";
 import Comment from "./Comment"; 
 import "../Styles/Comments.css"; 
-import {FaRegComment} from "react-icons/fa";
+import { FaRegComment } from "react-icons/fa";
 import { FaArrowUp } from "react-icons/fa";
+import { toast } from "react-toastify";
 
 const Comments = ({ postId }) => {
   const currentUser = useSelector((state) => state.auth.user); 
   const [newComment, setNewComment] = useState(""); 
   const [comments, setComments] = useState([]); 
   const [isCommenting, setIsCommenting] = useState(false); 
+  const [commentToDelete, setCommentToDelete] = useState(null); // [Добавлено]
 
-  
   useEffect(() => {
     const fetchComments = async () => {
       try {
         const response = await fetch(`http://localhost:8080/api/comments/post/${postId}`);
         if (response.ok) {
           const data = await response.json();
-  
-          
           const commentsWithUserId = data.map(comment => ({
             ...comment,
             currentUserId: currentUser.id, 
           }));
-  
           setComments(commentsWithUserId);
         } else {
           console.error("Ошибка при загрузке комментариев:", response.statusText);
@@ -33,17 +32,14 @@ const Comments = ({ postId }) => {
         console.error("Ошибка при загрузке комментариев:", error);
       }
     };
-  
+
     fetchComments();
   }, [postId, currentUser.id]);
-   
 
-  
   const handleAddComment = async () => {
     if (!newComment.trim()) return; 
 
     try {
-      console.log(`Добавляем новый комментарий: ${newComment}`);
       const response = await fetch(`http://localhost:8080/api/comments`, {
         method: "POST",
         headers: {
@@ -58,7 +54,6 @@ const Comments = ({ postId }) => {
 
       if (response.ok) {
         const addedComment = await response.json(); 
-        console.log("Добавлен новый комментарий:", addedComment);
         setComments((prevComments) => [
           ...prevComments,
           { ...addedComment, currentUserId: currentUser.id }, 
@@ -73,23 +68,18 @@ const Comments = ({ postId }) => {
     }
   };
 
-  // Функция для редактирования комментария
   const handleEditComment = async (commentId, updatedContent) => {
-    console.log(`Редактируем комментарий ID: ${commentId}, новый контент: ${updatedContent}`);
     try {
       const response = await fetch(`http://localhost:8080/api/comments/${commentId}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          content: updatedContent, 
-        }),
+        body: JSON.stringify({ content: updatedContent }),
       });
 
       if (response.ok) {
         const updatedComment = await response.json();
-        console.log("Комментарий обновлен:", updatedComment);
         setComments((prevComments) =>
           prevComments.map((comment) =>
             comment.commentId === commentId ? updatedComment : comment
@@ -103,34 +93,35 @@ const Comments = ({ postId }) => {
     }
   };
 
-  // Функция для удаления комментария
-  const handleDeleteComment = async (commentId) => {
-    console.log(`Удаляем комментарий ID: ${commentId}`);
+  const confirmDeleteComment = async () => { // [Добавлено]
     try {
-      const response = await fetch(`http://localhost:8080/api/comments/${commentId}`, {
+      const response = await fetch(`http://localhost:8080/api/comments/${commentToDelete}`, {
         method: "DELETE",
       });
 
       if (response.ok) {
         setComments((prevComments) =>
-          prevComments.filter((comment) => comment.commentId !== commentId)
+          prevComments.filter((comment) => comment.commentId !== commentToDelete)
         );
-        console.log(`Комментарий с ID: ${commentId} удален`);
+        toast.success("Комментарий успешно удален");
       } else {
-        console.error("Ошибка при удалении комментария:", response.statusText);
+        toast.error("Ошибка при удалении комментария");
       }
     } catch (error) {
-      console.error("Ошибка при удалении комментария:", error);
+      toast.error("Не удалось удалить комментарий");
+    } finally {
+      setCommentToDelete(null);
     }
   };
 
   return (
     <div className="comments-section">
       <div className="post-actions">
-        <button className="post-buttons" type="comment" onClick={() => setIsCommenting(!isCommenting)}><FaRegComment size={25} color="#fff"/></button>
+        <button className="post-buttons" type="comment" onClick={() => setIsCommenting(!isCommenting)}>
+          <FaRegComment size={25} color="#fff" />
+        </button>
       </div>
 
-      {/* Отображение комментариев с использованием компонента Comment */}
       {comments.length > 0 && 
         comments.map((comment) => (
           <Comment
@@ -138,21 +129,37 @@ const Comments = ({ postId }) => {
             comment={comment}
             currentUser={currentUser}
             handleEditComment={handleEditComment}
-            handleDeleteComment={handleDeleteComment}
+            handleDeleteComment={() => setCommentToDelete(comment.commentId)} // [Изменено]
           />
         ))}
 
-        {/* Форма добавления комментариев */}
-        {isCommenting && (
-          <div className="add-comment">
-            <textarea
-              value={newComment}
-              onChange={(e) => setNewComment(e.target.value)} 
-              placeholder="Напишите комментарий..."
-            />
-            <button type="add-comment-btn"onClick={handleAddComment}><FaArrowUp size={25} color="#fff" /></button>
-          </div>
-        )}
+      {isCommenting && (
+        <div className="add-comment">
+          <textarea
+            value={newComment}
+            onChange={(e) => setNewComment(e.target.value)} 
+            placeholder="Напишите комментарий..."
+          />
+          <button type="add-comment-btn" onClick={handleAddComment}>
+            <FaArrowUp size={25} color="#fff" />
+          </button>
+        </div>
+      )}
+
+      {commentToDelete &&
+        ReactDOM.createPortal(
+          <div className="comment-modal-overlay">
+            <div className="comment-modal-content">
+              <p className="comment-modal-text">Вы уверены, что <br />хотите удалить этот комментарий?</p>
+              <div className="comment-modal-buttons">
+                <button onClick={confirmDeleteComment}>Да</button>
+                <button onClick={() => setCommentToDelete(null)}>Нет</button>
+              </div>
+            </div>
+          </div>,
+          document.getElementById('modal-root')
+        )
+      }
     </div>
   );
 };
