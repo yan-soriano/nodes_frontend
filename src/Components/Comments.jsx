@@ -146,7 +146,7 @@ const Comments = ({ postId }) => {
         ReactDOM.createPortal(
           <div className="comment-modal-overlay">
             <div className="comment-modal-content">
-              <p className="comment-modal-text">Вы уверены, что хотите удалить этот комментарий?</p>
+              <p className="comment-modal-text">Вы уверены, что <br />хотите удалить этот комментарий?</p>
               <div className="comment-modal-buttons">
                 <button onClick={confirmDeleteComment}>Да</button>
                 <button onClick={() => setCommentToDelete(null)}>Нет</button>
