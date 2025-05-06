@@ -165,3 +165,8 @@ button[type="send"] {
   background: rgba(255, 255, 255, 0.1); 
   transform: scale(1.05); 
 }
+
+.post-delete-confirm {
+  text-align: center;
+  color: #fff;
+}
