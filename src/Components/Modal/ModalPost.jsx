@@ -61,7 +61,6 @@ export default function ModalPost({ onClose }) {
 
       const result = await response.text(); 
       console.log("Пост отправлен:", result);
-      
       alert("Пост успешно опубликован!"); 
       onClose(); 
     } catch (err) {
@@ -73,6 +72,7 @@ export default function ModalPost({ onClose }) {
   return (
     <div className={styles.overlay}>
       <div className={styles.modal}>
+        <picture></picture>
         <img src={avatarUrl} alt="avatar" className={styles.avatar} />
 
         <textarea
