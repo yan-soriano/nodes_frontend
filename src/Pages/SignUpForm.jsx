@@ -1,6 +1,7 @@
 import { useState } from "react"; 
 import { Link } from "react-router-dom";
 import styles from "../Styles/SignUpForm.module.css";
+import { toast } from "react-toastify";
 
 export default function SignUpForm() {
   const [email, setEmail] = useState("");
@@ -10,7 +11,7 @@ export default function SignUpForm() {
 
   const handleRegister = async () => {
     if (!agree) {
-      alert("Нужно согласиться с политикой конфиденциальности");
+      toast.error("Нужно согласиться с политикой конфиденциальности");
       return;
     }
 
@@ -32,14 +33,14 @@ export default function SignUpForm() {
 
       if (response.ok) {
         const message = await response.text();
-        alert(message); // Показываем "Пользователь зарегистрирован!"
+        toast.success("Вы успешно зарегистрированы");
       } else {
         const errorText = await response.text();
         alert(`Ошибка: ${errorText}`);
       }
     } catch (error) {
       console.error("Ошибка при регистрации:", error);
-      alert("Произошла ошибка при регистрации.");
+      toast.error("Произошла ошибка при регистрации");
     }
   };
 

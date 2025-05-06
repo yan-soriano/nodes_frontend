@@ -10,6 +10,8 @@ import AdminPage from "./Pages/AdminPage";
 import ModeratorPage from "./Pages/ModeratorPage";
 import TabBar from './TabBar'
 import Chats from './Pages/Chats'
+import 'react-toastify/dist/ReactToastify.css';
+import { ToastContainer } from "react-toastify";
 
 function App() {
   return (
@@ -92,6 +94,7 @@ function AppRoutes() {
         </Routes>
         {!isLoginPage && !isSignUpPage && <TabBar />}
       </AuthLoader>
+      <ToastContainer position="top-right" autoClose={3000} />
     </div>
   );
 }

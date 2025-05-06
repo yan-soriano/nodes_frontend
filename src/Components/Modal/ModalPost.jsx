@@ -4,6 +4,7 @@ import styles from "./ModalPost.module.css";
 import { IoMdClose } from "react-icons/io";
 import { MdPublish } from "react-icons/md";
 import profileImg from '../../Images/profile.jpg';
+import { toast } from "react-toastify";
 
 export default function ModalPost({ onClose }) {
   const [text, setText] = useState("");
@@ -61,11 +62,11 @@ export default function ModalPost({ onClose }) {
 
       const result = await response.text(); 
       console.log("Пост отправлен:", result);
-      alert("Пост успешно опубликован!"); 
+      toast.success("Пост успешно опубликован!");
       onClose(); 
     } catch (err) {
       console.error("Ошибка при публикации:", err);
-      alert("Не удалось опубликовать пост.");
+      toast.error("Не удалось опубликовать пост.");
     }
   };
 
