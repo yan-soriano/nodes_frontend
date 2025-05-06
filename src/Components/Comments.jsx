@@ -1,18 +1,18 @@
 import React, { useState, useEffect } from "react";
-import ReactDOM from 'react-dom';
 import { useSelector } from "react-redux";
-import Comment from "./Comment"; 
-import "../Styles/Comments.css"; 
+import ReactDOM from "react-dom";
+import Comment from "./Comment";
 import { FaRegComment } from "react-icons/fa";
 import { FaArrowUp } from "react-icons/fa";
 import { toast } from "react-toastify";
+import "../Styles/Comments.css";
 
 const Comments = ({ postId }) => {
-  const currentUser = useSelector((state) => state.auth.user); 
-  const [newComment, setNewComment] = useState(""); 
-  const [comments, setComments] = useState([]); 
-  const [isCommenting, setIsCommenting] = useState(false); 
-  const [commentToDelete, setCommentToDelete] = useState(null); // [Добавлено]
+  const currentUser = useSelector((state) => state.auth.user);
+  const [newComment, setNewComment] = useState("");
+  const [comments, setComments] = useState([]);
+  const [isCommenting, setIsCommenting] = useState(false);
+  const [commentToDelete, setCommentToDelete] = useState(null);
 
   useEffect(() => {
     const fetchComments = async () => {
@@ -20,9 +20,9 @@ const Comments = ({ postId }) => {
         const response = await fetch(`http://localhost:8080/api/comments/post/${postId}`);
         if (response.ok) {
           const data = await response.json();
-          const commentsWithUserId = data.map(comment => ({
+          const commentsWithUserId = data.map((comment) => ({
             ...comment,
-            currentUserId: currentUser.id, 
+            currentUserId: currentUser.id,
           }));
           setComments(commentsWithUserId);
         } else {
@@ -37,7 +37,7 @@ const Comments = ({ postId }) => {
   }, [postId, currentUser.id]);
 
   const handleAddComment = async () => {
-    if (!newComment.trim()) return; 
+    if (!newComment.trim()) return;
 
     try {
       const response = await fetch(`http://localhost:8080/api/comments`, {
@@ -46,20 +46,20 @@ const Comments = ({ postId }) => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          content: newComment, 
-          postId, 
-          userId: currentUser.id, 
+          content: newComment,
+          postId,
+          userId: currentUser.id,
         }),
       });
 
       if (response.ok) {
-        const addedComment = await response.json(); 
+        const addedComment = await response.json();
         setComments((prevComments) => [
           ...prevComments,
-          { ...addedComment, currentUserId: currentUser.id }, 
+          { ...addedComment, currentUserId: currentUser.id },
         ]);
-        setNewComment(""); 
-        setIsCommenting(false); 
+        setNewComment("");
+        setIsCommenting(false);
       } else {
         console.error("Ошибка при добавлении комментария:", response.statusText);
       }
@@ -93,7 +93,7 @@ const Comments = ({ postId }) => {
     }
   };
 
-  const confirmDeleteComment = async () => { // [Добавлено]
+  const confirmDeleteComment = async () => {
     try {
       const response = await fetch(`http://localhost:8080/api/comments/${commentToDelete}`, {
         method: "DELETE",
@@ -122,7 +122,7 @@ const Comments = ({ postId }) => {
         </button>
       </div>
 
-      {comments.length > 0 && 
+      {comments.length > 0 &&
         comments.map((comment) => (
           <Comment
             key={comment.commentId}
@@ -135,11 +135,7 @@ const Comments = ({ postId }) => {
 
       {isCommenting && (
         <div className="add-comment">
-          <textarea
-            value={newComment}
-            onChange={(e) => setNewComment(e.target.value)} 
-            placeholder="Напишите комментарий..."
-          />
+          <textarea value={newComment} onChange={(e) => setNewComment(e.target.value)} placeholder="Напишите комментарий..." />
           <button type="add-comment-btn" onClick={handleAddComment}>
             <FaArrowUp size={25} color="#fff" />
           </button>
@@ -150,7 +146,7 @@ const Comments = ({ postId }) => {
         ReactDOM.createPortal(
           <div className="comment-modal-overlay">
             <div className="comment-modal-content">
-              <p className="comment-modal-text">Вы уверены, что <br />хотите удалить этот комментарий?</p>
+              <p className="comment-modal-text">Вы уверены, что хотите удалить этот комментарий?</p>
               <div className="comment-modal-buttons">
                 <button onClick={confirmDeleteComment}>Да</button>
                 <button onClick={() => setCommentToDelete(null)}>Нет</button>
@@ -158,8 +154,7 @@ const Comments = ({ postId }) => {
             </div>
           </div>,
           document.getElementById('modal-root')
-        )
-      }
+        )}
     </div>
   );
 };

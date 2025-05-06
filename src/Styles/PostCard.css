@@ -77,6 +77,7 @@
 
   .post-content button {
     all: unset;
+    margin-top: 9px;
     width: 30px;
     height: 30px;
     border-radius: 50%;

@@ -60,7 +60,8 @@
   }
   
   .comment-date {
-    margin-top: 15px;
+    position: absolute;
+    margin-top: 45px;
     margin-left: 15px;
     font-size: 12px;
     color: #888;
@@ -204,6 +205,53 @@
   .comment-modal-content button:hover {
     background: rgba(255, 255, 255, 0.1); 
     transform: scale(1.05); 
+  }
+
+  .comment-edit {
+    display: flex;
+    gap: 5px;
+  }
+
+  .comment-edit button {
+    all: unset;
+    margin-top: 12px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.07);
+    background-blend-mode: color-dodge;
+    background: rgba(94, 94, 94, 0.18);
+    border-radius: 50%;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  .comment-edit button:hover {
+    background: rgba(255, 255, 255, 0.1); 
+    transform: scale(1.05); 
+  }
+
+  .comment-edit textarea {
+    margin-top: 10px;
+    margin-left: 10px;
+    width: 400px;
+    height: 35px;
+    border-radius: 15px;
+    box-sizing: border-box;
+    padding: 10px;
+    color: #fff;
+    background: rgba(208, 208, 208, 0.5);
+    background-blend-mode: luminosity;
+    background: rgba(0, 0, 0, 0.1);
+    box-shadow: 1px 1.5px 4px 0px rgba(0, 0, 0, 0.1) inset;
+
+    box-shadow: 1px 1.5px 4px 0px rgba(0, 0, 0, 0.08) inset;
+    
+    box-shadow: 0px -0.5px 1px 0px rgba(255, 255, 255, 0.25) inset;
+    
+    box-shadow: 0px -0.5px 1px 0px rgba(255, 255, 255, 0.3) inset;
   }
   
   

@@ -1,11 +1,12 @@
-import React from "react";
-import { useEffect, useState } from "react";
-import { MdDeleteOutline, MdOutlineEdit } from "react-icons/md";
-import '../Styles/Comments.css'
+import React, { useEffect, useState } from "react";
+import { MdDeleteOutline, MdOutlineEdit, MdOutlineSaveAlt, MdOutlineCancel } from "react-icons/md";
+import '../Styles/Comments.css';
 
 const Comment = ({ comment, currentUser, handleEditComment, handleDeleteComment }) => {
   const [authorName, setAuthorName] = useState("Загрузка...");
   const [avatarPath, setAvatarPath] = useState(null);
+  const [isEditing, setIsEditing] = useState(false); // Стейт для редактирования
+  const [updatedContent, setUpdatedContent] = useState(comment.content); // Стейт для нового текста комментария
 
   useEffect(() => {
     const userId = comment.user?.id || comment.userId;
@@ -33,6 +34,11 @@ const Comment = ({ comment, currentUser, handleEditComment, handleDeleteComment 
     ? `http://localhost:8080${avatarPath}`
     : "https://abrakadabra.fun/uploads/posts/2021-12/1640528661_1-abrakadabra-fun-p-serii-chelovek-na-avu-1.png";
 
+  const handleSaveEdit = () => {
+    handleEditComment(comment.commentId, updatedContent); // Отправляем обновленный контент на сервер
+    setIsEditing(false); // Закрываем режим редактирования
+  };
+
   return (
     <div className="comment-cnt-section">
       <div className="author-container">
@@ -42,27 +48,32 @@ const Comment = ({ comment, currentUser, handleEditComment, handleDeleteComment 
         </div>
       </div>
       <div key={comment.commentId} className="comment">
-        <div className="comment-content">{comment.content}</div>
+        {isEditing ? (
+          <div className="comment-edit">
+            <textarea
+              value={updatedContent}
+              onChange={(e) => setUpdatedContent(e.target.value)} // Обновляем текст
+              rows={4}
+            />
+            <button onClick={handleSaveEdit}><MdOutlineSaveAlt /></button>
+            <button onClick={() => setIsEditing(false)}><MdOutlineCancel /></button>
+          </div>
+        ) : (
+          <div className="comment-content">{comment.content}</div> // Когда не в режиме редактирования
+        )}
         <div className="comment-date">
           {new Date(comment.createdAt).toLocaleDateString()}
         </div>
         {currentUser?.id === (comment.user?.id || comment.userId) && (
-            <div className="comment-actions">
-              <button className="comment-actions-btn"
-                onClick={() =>
-                  handleEditComment(
-                    comment.commentId,
-                    prompt("Edit comment:", comment.content)
-                  )
-                }
-              >
+          <div className="comment-actions">
+            <button className="comment-actions-btn" onClick={() => setIsEditing(true)}>
               <MdOutlineEdit size={16} />
-              </button>
-              <button className="comment-actions-btn" onClick={() => handleDeleteComment(comment.commentId)}>
+            </button>
+            <button className="comment-actions-btn" onClick={() => handleDeleteComment(comment.commentId)}>
               <MdDeleteOutline size={16} />
-              </button>
-            </div>
-          )}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
