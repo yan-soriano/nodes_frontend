@@ -77,9 +77,7 @@ export default function SearchPage() {
     }
   };
 
-  const displayedUsers = Array.isArray(searchTerm ? foundUsers : recommendedUsers)
-    ? (searchTerm ? foundUsers : recommendedUsers)
-    : [];
+  const displayedUsers = searchTerm ? foundUsers : recommendedUsers;
 
   return (
     <div className="search-page">
@@ -117,7 +115,6 @@ export default function SearchPage() {
               <div className="name">{user.name}</div>
             </div>
 
-            <button className="follow-btn">Подписаться</button>
             <button
               className="follow-btn"
               onClick={() => handleAddChat(user.id)}
