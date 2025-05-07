@@ -4,6 +4,7 @@ import { BiEdit } from "react-icons/bi";
 import { useSelector, useDispatch } from 'react-redux';
 import { logout, setUser } from '../store/AuthSlice';
 import { useEffect, useState } from 'react';
+import { FaUpload } from "react-icons/fa";
 
 function Profile() {
     const dispatch = useDispatch();
@@ -72,17 +73,20 @@ function Profile() {
                 <p className='nickName'>@{user.email.split('@')[0]}</p>
                 <p className='description'>There is an information about me!</p>
                 <div className='profile-btn'>
-                    <button className='profile-btn-action' onClick={() => setShowModal(true)}><BiEdit size={20} />Edit</button>
-                    <button className='profile-btn-action' onClick={handleLogout}><TbLogout size={20} />Logout</button>
+                    <button className='profile-btn-action' onClick={() => setShowModal(true)}>Edit</button>
+                    <button className='profile-btn-action' onClick={handleLogout}>Logout</button>
                 </div>
             </div>
 
             {/* 🌌 Модалка загрузки */}
             {showModal && (
                 <div className="modal-overlay">
-                    <div className="modal">
+                    <div className="upload-content">
                         <h2 style={{ color: '#fff' }}>Загрузить новую аватарку</h2>
-                        <input type="file" onChange={handleFileChange} accept="image/*" />
+                        <label for="avatar-upload" class="customFileUploader">
+                            <FaUpload color="#FFF"/>
+                        </label>
+                        <input id="avatar-upload" type="file" onChange={handleFileChange} accept="image/*" className='avatar-uploader'/>
                         {previewUrl && <img src={previewUrl} alt="Preview" className="circle-img" />}
                         <div className="profile-btn" style={{ marginTop: '20px' }}>
                             <button className="profile-btn-action" onClick={handleUpload}>Загрузить</button>

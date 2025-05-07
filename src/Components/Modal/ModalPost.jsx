@@ -5,6 +5,7 @@ import { IoMdClose } from "react-icons/io";
 import { MdPublish } from "react-icons/md";
 import profileImg from '../../Images/profile.jpg';
 import { toast } from "react-toastify";
+import { FaUpload } from "react-icons/fa";
 
 export default function ModalPost({ onClose }) {
   const [text, setText] = useState("");
@@ -82,6 +83,10 @@ export default function ModalPost({ onClose }) {
           value={text}
           onChange={(e) => setText(e.target.value)}
         />
+        <label for="file-upload" class={styles.customFileUploader}>
+          <FaUpload color="#FFF"/>
+        </label>
+        <input id="file-upload" type="file" accept="image/*" className={styles.imgUploader}/>
 
         <button
           className={styles.publishButton}

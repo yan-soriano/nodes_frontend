@@ -87,11 +87,12 @@ export default function SignUpForm() {
             checked={agree}
             onChange={(e) => setAgree(e.target.checked)}
           />
-          Я согласен на обработку данных согласно с{" "}
-          <a href="#" target="_blank" className={styles.link}>
-            Политикой конфиденциальности
-          </a>
         </label>
+        <div>
+            <a href="#" target="_blank" className={styles.link}>
+              Я согласен на обработку данных согласно c <br />Политикой конфиденциальности
+            </a>
+          </div>
       </div>
 
       <button className={styles.info}>🛈</button>
