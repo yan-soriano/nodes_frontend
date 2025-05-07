@@ -179,3 +179,10 @@ button[type="send"] {
   height: 180px;
   border-radius: 10px;
 }
+
+.img-container {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  overflow-x: scroll;
+}

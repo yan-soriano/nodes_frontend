@@ -101,7 +101,12 @@ const PostCard = ({ post, onEdit, onDelete }) => {
         </div>
       ) : (
         <div className="post-content">{post.content}
-          <img src={postContentImg} className="post-img" />
+          <div className="img-container">
+            <img src={postContentImg} className="post-img" />
+            <img src={postContentImg} className="post-img" />
+            <img src={postContentImg} className="post-img" />
+            <img src={postContentImg} className="post-img" />
+          </div>
         </div>
         
       )}
