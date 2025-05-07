@@ -83,7 +83,7 @@ function Profile() {
                 <div className="modal-overlay">
                     <div className="upload-content">
                         <h2 style={{ color: '#fff' }}>Загрузить новую аватарку</h2>
-                        <label for="avatar-upload" class="customFileUploader">
+                        <label for="avatar-upload" class="customAvatarUploader">
                             <FaUpload color="#FFF"/>
                         </label>
                         <input id="avatar-upload" type="file" onChange={handleFileChange} accept="image/*" className='avatar-uploader'/>
