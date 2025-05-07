@@ -7,9 +7,10 @@ export default function ModeratorPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  /* ──────────── загрузка постов ──────────── */
+  // Загрузка постов с использованием userId
   useEffect(() => {
-    fetch("http://localhost:8080/api/posts")
+    const userId = 42;  // Измените на актуальный userId
+    fetch(`http://localhost:8080/api/posts?userId=${userId}`)
       .then((res) => {
         if (!res.ok) throw new Error("Ошибка при загрузке данных");
         return res.json();
@@ -24,7 +25,7 @@ export default function ModeratorPage() {
       });
   }, []);
 
-  /* ──────────── удаление ──────────── */
+  // Удаление поста
   const handleDelete = (postId) => {
     if (!window.confirm("Вы уверены, что хотите удалить этот пост?")) return;
     fetch(`http://localhost:8080/api/posts/${postId}`, { method: "DELETE" })
@@ -32,18 +33,21 @@ export default function ModeratorPage() {
         if (!res.ok) throw new Error("Ошибка при удалении поста");
         setPosts((prev) => prev.filter((p) => p.postId !== postId));
       })
-      .catch((err) => console.error("Ошибка при удалении:", err));
+      .catch((err) => {
+        setError(err);
+        console.error("Ошибка при удалении:", err);
+      });
   };
 
-  /* ──────────── рендер ──────────── */
+  // Рендеринг
   if (loading) return <div>Загрузка...</div>;
-  if (error)   return <div>Ошибка: {error.message}</div>;
+  if (error) return <div>Ошибка: {error.message}</div>;
 
   return (
     <div>
       <h1>Посты</h1>
 
-      {/* две кнопки-ссылки */}
+      {/* Две кнопки-ссылки */}
       <div className="button-container">
         <Link to="/main" className="button-link home-link">
           На главную

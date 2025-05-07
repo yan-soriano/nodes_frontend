@@ -108,7 +108,7 @@ export default function BadWordController() {
           onChange={(e) => setNewWord(e.target.value)}
           placeholder="Введите запрещённое слово"
         />
-        <button onClick={handleAdd}>Добавить слово</button>
+        <button className="button-bad" onClick={handleAdd}>Добавить слово</button>
       </div>
 
       {loading ? (

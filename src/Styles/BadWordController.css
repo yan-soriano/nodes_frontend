@@ -55,7 +55,7 @@ td {
     border-top: 1px solid #ddd;
 }
 
-button {
+.button-bad {
     background-color: #e74c3c; /* Цвет для кнопки удаления */
     color: white;
     padding: 8px 12px;
@@ -67,7 +67,7 @@ button {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Легкая тень */
 }
 
-button:hover {
+.button-bad:hover {
     background-color: #c0392b; /* Темнее при наведении */
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); /* Тень при наведении */
 }

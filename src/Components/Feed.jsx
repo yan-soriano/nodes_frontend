@@ -1,86 +1,87 @@
 import React, { useEffect, useState } from "react";
-import PostCard from "./PostCard"; 
-import '../Styles/Main.css'
+import { useSelector } from "react-redux";
+import PostCard from "./PostCard";
+import "../Styles/Main.css";
+
+const API = "http://localhost:8080";
 
 export default function Feed() {
+  const currentUser = useSelector((state) => state.auth.user);   // 👈 берем юзера
   const [posts, setPosts] = useState([]);
-  const [error, setError] = useState(null); 
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  
+  /* ---------- загрузка постов ---------- */
   useEffect(() => {
     const fetchPosts = async () => {
+      if (!currentUser) return;          // ждём, пока auth восстановится
       try {
-        const response = await fetch("http://localhost:8080/api/posts");
+        const response = await fetch(
+          `${API}/api/posts?userId=${currentUser.id}`  // 👈 добавили userId
+        );
+        if (!response.ok) throw new Error("Сервер вернул ошибку");
         const data = await response.json();
         setPosts(data);
-        console.log("Посты загружены:", data);
-      } catch (error) {
-        setError("Не удалось загрузить посты. Попробуйте снова позже.");
-        console.error("Ошибка при загрузке постов:", error);
+        setError(null);
+      } catch (err) {
+        setError("Не удалось загрузить посты. Попробуйте позже.");
+        console.error("Ошибка при загрузке постов:", err);
+      } finally {
+        setLoading(false);
       }
     };
 
     fetchPosts();
-  }, []);
+  }, [currentUser]);                      // 👈 перезагрузка, когда auth появится
 
-  
+  /* ---------- редактирование ---------- */
   const handleEditPost = async (postId, updatedContent, authorId) => {
-    console.log(`Редактирование поста с ID: ${postId}, Новый контент: ${updatedContent}, Автор ID: ${authorId}`);
-
     try {
-      const response = await fetch(`http://localhost:8080/api/posts/${postId}`, {
+      const response = await fetch(`${API}/api/posts/${postId}`, {
         method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          authorId: authorId,  
-          content: updatedContent,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ authorId, content: updatedContent }),
       });
 
       if (response.ok) {
-        console.log("✅ Пост обновлен успешно");
-        
-        setPosts(posts.map(post => post.postId === postId ? { ...post, content: updatedContent } : post));
+        setPosts((prev) =>
+          prev.map((p) =>
+            p.postId === postId ? { ...p, content: updatedContent } : p
+          )
+        );
       } else {
         console.error("Ошибка при обновлении поста");
       }
-    } catch (error) {
-      console.error("Ошибка при обновлении поста:", error);
+    } catch (err) {
+      console.error("Ошибка сети при обновлении поста:", err);
     }
   };
 
-  
+  /* ---------- удаление ---------- */
   const handleDeletePost = async (postId) => {
-    console.log(`Удаление поста с ID: ${postId}`);
-
     try {
-      const response = await fetch(`http://localhost:8080/api/posts/${postId}`, {
+      const response = await fetch(`${API}/api/posts/${postId}`, {
         method: "DELETE",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
       });
 
       if (response.ok) {
-        console.log("✅ Пост удален успешно");
-        
-        setPosts(posts.filter(post => post.postId !== postId));
+        setPosts((prev) => prev.filter((p) => p.postId !== postId));
       } else {
         console.error("Ошибка при удалении поста");
       }
-    } catch (error) {
-      console.error("Ошибка при удалении поста:", error);
+    } catch (err) {
+      console.error("Ошибка сети при удалении поста:", err);
     }
   };
 
+  /* ---------- UI ---------- */
+  if (loading) return <div className="feed-container">Загрузка…</div>;
+
   return (
     <div className="feed-container">
-      {/* Если есть ошибка, показываем сообщение */}
       {error && <div className="error-message">{error}</div>}
 
-      {/* Контейнер для постов */}
       <div className="posts-container">
         {posts.map((post) => (
           <PostCard
@@ -92,8 +93,7 @@ export default function Feed() {
         ))}
       </div>
 
-      {/* Фиксированный скроллбар */}
-      <div className="fixed-scrollbar"></div>
+      <div className="fixed-scrollbar" />
     </div>
   );
 }
