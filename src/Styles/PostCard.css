@@ -186,3 +186,22 @@ button[type="send"] {
   gap: 8px;
   overflow-x: scroll;
 }
+/* -- PostCard.css -- */
+.post-media {
+  /* растягиваем по ширине карточки */
+  width: 320px;          /* ← главное изменение */
+  height: 180px;    /* чтобы не «сломать» ленту сверхвысокими фото */
+  border-radius: 12px;
+  object-fit: cover;    /* обрезаем, если картинка слишком узкая/высокая */
+}
+.post-media[type="video"],
+video.post-media {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  border-radius: 12px;
+  object-fit: contain;   /* для видео обычно лучше “contain” */
+}
+
+
+

@@ -1,70 +1,66 @@
+// =============== ModalPost.jsx (обновлён для multipart upload) ===============
 import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import styles from "./ModalPost.module.css";
 import { IoMdClose } from "react-icons/io";
 import { MdPublish } from "react-icons/md";
-import profileImg from '../../Images/profile.jpg';
+import profileImg from "../../Images/profile.jpg";
 import { toast } from "react-toastify";
 import { FaUpload } from "react-icons/fa";
 
+const API = "http://localhost:8080";
+
 export default function ModalPost({ onClose }) {
   const [text, setText] = useState("");
+  const [file, setFile] = useState(null);               // 🔹 выбранный медиа‑файл
   const user = useSelector((state) => state.auth.user);
   const [avatarPath, setAvatarPath] = useState(null);
 
-  // Загружаем аватарку с бэкенда
+  /* ---------- аватар автора ---------- */
   useEffect(() => {
     const fetchAvatar = async () => {
+      if (!user?.id) return;
       try {
-        const res = await fetch(`http://localhost:8080/api/users/${user?.id}`);
+        const res = await fetch(`${API}/api/users/${user.id}`);
         if (!res.ok) throw new Error("Ошибка при получении пользователя");
         const data = await res.json();
         setAvatarPath(data.avatarPath);
-      } catch (error) {
-        console.error("Ошибка загрузки аватарки:", error);
+      } catch (err) {
+        console.error("Ошибка загрузки аватарки:", err);
       }
     };
-
-    if (user?.id) {
-      fetchAvatar();
-    }
+    fetchAvatar();
   }, [user?.id]);
 
-  const avatarUrl = avatarPath
-    ? `http://localhost:8080${avatarPath}`
-    : profileImg;
+  const avatarUrl = avatarPath ? `${API}${avatarPath}` : profileImg;
 
+  /* ---------- обработка выбора файла ---------- */
+  const handleFileChange = (e) => {
+    setFile(e.target.files?.[0] || null);
+  };
+
+  /* ---------- публикация ---------- */
   const handlePublish = async () => {
-    const today = new Date();
-    const formattedDate = today.toLocaleDateString("ru-RU", {
-      day: "2-digit",
-      month: "long",
-      year: "numeric",
-    });
+    if (!text.trim() && !file) {
+      toast.warn("Добавьте текст или файл");
+      return;
+    }
 
-    const postData = {
-      content: text,
-      authorId: user?.id,
-      date: formattedDate,
-      likesCount: 0,
-      commentsCount: 0,
-    };
+    const fd = new FormData();
+    fd.append("authorId", user?.id);
+    fd.append("content", text);
+    if (file) fd.append("file", file);
 
     try {
-      const response = await fetch("http://localhost:8080/api/posts", {
+      const response = await fetch(`${API}/api/posts`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(postData),
+        body: fd,                // ⬅️  браузер сам выставит boundary
       });
 
       if (!response.ok) throw new Error("Ошибка при отправке поста");
 
-      const result = await response.text(); 
-      console.log("Пост отправлен:", result);
       toast.success("Пост успешно опубликован!");
-      onClose(); 
+      onClose();
     } catch (err) {
       console.error("Ошибка при публикации:", err);
       toast.error("Не удалось опубликовать пост.");
@@ -74,28 +70,38 @@ export default function ModalPost({ onClose }) {
   return (
     <div className={styles.overlay}>
       <div className={styles.modal}>
-        <picture></picture>
         <img src={avatarUrl} alt="avatar" className={styles.avatar} />
 
+        {/* текст поста */}
         <textarea
           className={styles.textarea}
           placeholder="Что нового?"
           value={text}
           onChange={(e) => setText(e.target.value)}
         />
-        <label for="file-upload" class={styles.customFileUploader}>
-          <FaUpload color="#FFF"/>
-        </label>
-        <input id="file-upload" type="file" accept="image/*" className={styles.imgUploader}/>
 
+        {/* выбор файла */}
+        <label htmlFor="file-upload" className={styles.customFileUploader}>
+          <FaUpload color="#FFF" />
+        </label>
+        <input
+          id="file-upload"
+          type="file"
+          accept="image/*,video/*"
+          className={styles.imgUploader}
+          onChange={handleFileChange}
+        />
+
+        {/* кнопка Publish */}
         <button
           className={styles.publishButton}
-          disabled={!text.trim()}
+          disabled={!text.trim() && !file}
           onClick={handlePublish}
         >
           <MdPublish size={40} color="#FFF" />
         </button>
 
+        {/* закрыть */}
         <button onClick={onClose} className={styles.cancelButton}>
           <IoMdClose size={30} color="#FFF" />
         </button>

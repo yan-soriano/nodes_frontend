@@ -1,135 +1,129 @@
+// src/Components/PostCard.jsx
 import React, { useState, useEffect } from "react";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
-import { MdDeleteOutline, MdOutlineEdit, MdOutlineSaveAlt, MdOutlineCancel } from "react-icons/md";
+import {
+  MdDeleteOutline,
+  MdOutlineEdit,
+  MdOutlineSaveAlt,
+  MdOutlineCancel,
+} from "react-icons/md";
 import { useSelector } from "react-redux";
 import ReactDOM from "react-dom";
-import postContentImg from "../Images/content-img.webp"
 
 import Comments from "./Comments";
 import "../Styles/PostCard.css";
 
 const API = "http://localhost:8080";
 
-const PostCard = ({ post, onEdit, onDelete }) => {
-  const currentUser = useSelector((state) => state.auth.user);
+/* ───────────────────────────────────────── */
 
-  /* ------------ локальное состояние ------------ */
+export default function PostCard({ post, onEdit, onDelete }) {
+  const currentUser = useSelector((s) => s.auth.user);
+
   const [isEditing, setIsEditing] = useState(false);
   const [updatedContent, setUpdatedContent] = useState(post.content);
   const [likesCount, setLikesCount] = useState(post.likesCount);
-  const [liked, setLiked] = useState(!!post.likedByCurrentUser);
+  const [liked, setLiked] = useState(post.likedByCurrentUser);
   const [avatarPath, setAvatarPath] = useState(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const isPostOwner = currentUser && post.authorId === currentUser.id;
 
-  /* ------------ лайк / дизлайк ------------ */
+  /* ---------- лайк / дизлайк ---------- */
   const handleLike = async () => {
     if (!currentUser) return;
-    try {
-      const res = await fetch(
-        `${API}/api/posts/${post.postId}/like?userId=${currentUser.id}`,
-        { method: "PUT" }
-      );
-      if (res.ok) {
-        const newCount = await res.json();
-        setLikesCount(newCount);
-        setLiked(prev => !prev);
-      } else {
-        console.error("Не удалось обновить лайк");
-      }
-    } catch (err) {
-      console.error("Ошибка сети при лайке:", err);
+    const res = await fetch(
+      `${API}/api/posts/${post.postId}/like?userId=${currentUser.id}`,
+      { method: "PUT" }
+    );
+    if (res.ok) {
+      setLikesCount(await res.json());
+      setLiked((p) => !p);
     }
   };
 
-  /* ------------ редактирование ------------ */
-  const handleEditToggle = () => setIsEditing(prev => !prev);
-  const handleUpdateContent = () => {
+  /* ---------- редактирование ---------- */
+  const saveEdit = () => {
     if (currentUser) onEdit(post.postId, updatedContent, currentUser.id);
     setIsEditing(false);
   };
 
-  /* ------------ аватар автора ------------ */
+  /* ---------- аватар ---------- */
   useEffect(() => {
-    const fetchAvatar = async () => {
-      try {
-        const res = await fetch(`${API}/api/users/${post.authorId}`);
-        if (!res.ok) throw new Error("Пользователь не найден");
-        const data = await res.json();
-        setAvatarPath(data.avatarPath);
-      } catch (err) {
-        console.warn("⚠️ Не удалось получить avatarPath:", err.message);
-      }
-    };
-    fetchAvatar();
+    fetch(`${API}/api/users/${post.authorId}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((u) => setAvatarPath(u.avatarPath))
+      .catch(() => setAvatarPath(null));
   }, [post.authorId]);
 
   const avatarUrl = avatarPath
     ? `${API}${avatarPath}`
     : "https://abrakadabra.fun/uploads/posts/2021-12/1640528661_1-abrakadabra-fun-p-serii-chelovek-na-avu-1.png";
 
-  /* ------------ удаление ------------ */
+  /* ---------- helper для медиа ---------- */
+  const isVideo = (url) => /\.(mp4|webm|ogg|mov)$/i.test(url);
+  const mediaUrl = post.mediaUrl
+    ? post.mediaUrl.startsWith("/") ? `${API}${post.mediaUrl}` : post.mediaUrl
+    : null;  // защищаемся, если бекенд вернёт абсолютный URL
+
+  /* ---------- удаление ---------- */
   const confirmDeletePost = () => {
     onDelete(post.postId);
     setShowDeleteModal(false);
   };
 
-  /* ======================================= */
+  /* ──────────── UI ──────────── */
   return (
     <div className="post-card">
-      {/* ---------- шапка поста ---------- */}
+      {/* — шапка — */}
       <div className="post-header">
         <img src={avatarUrl} alt="avatar" />
         <div>
           <div className="post-author">{post.authorName || "Автор неизвестен"}</div>
-          <div className="post-date">
-            {new Date(post.createdAt).toLocaleDateString()}
-          </div>
+          <div className="post-date">{new Date(post.createdAt).toLocaleDateString()}</div>
         </div>
       </div>
 
-      {/* ---------- контент ---------- */}
+      {/* — контент — */}
       {isEditing ? (
         <div className="post-content">
           <textarea
             value={updatedContent}
-            onChange={e => setUpdatedContent(e.target.value)}
+            onChange={(e) => setUpdatedContent(e.target.value)}
           />
-          <button onClick={handleUpdateContent}><MdOutlineSaveAlt /></button>
-          <button onClick={handleEditToggle}><MdOutlineCancel /></button>
+          <button onClick={saveEdit}><MdOutlineSaveAlt /></button>
+          <button onClick={() => setIsEditing(false)}><MdOutlineCancel /></button>
         </div>
       ) : (
-        <div className="post-content">{post.content}
-          <div className="img-container">
-            <img src={postContentImg} className="post-img" />
-            <img src={postContentImg} className="post-img" />
-            <img src={postContentImg} className="post-img" />
-            <img src={postContentImg} className="post-img" />
-          </div>
-        </div>
-        
-      )}
-      
-      {/* ---------- действия (только лайк) ---------- */}
-      <div className="post-actions">
-        <button className="post-buttons" type="button" onClick={handleLike}>
-          {liked ? (
-            <FaHeart size={25} color="red" />
-          ) : (
-            <FaRegHeart size={25} color="#fff" />
+        <div className="post-content">
+          {post.content}
+
+          {/* медиа, если пришло с бэкенда */}
+          {mediaUrl && (
+            isVideo(mediaUrl) ? (
+              <video src={mediaUrl} controls className="post-media" />
+            ) : (
+              <img  src={mediaUrl} alt="media" className="post-media" />
+            )
           )}
+        </div>
+      )}
+
+      {/* — лайк — */}
+      <div className="post-actions">
+        <button className="post-buttons" onClick={handleLike}>
+          {liked ? <FaHeart size={25} color="red" /> : <FaRegHeart size={25} color="#fff" />}
         </button>
         <span className="likes-count">{likesCount}</span>
       </div>
 
-      {/* ---------- комментарии ---------- */}
+      {/* — комментарии — */}
       <Comments postId={post.postId} currentUser={currentUser} />
 
-      {/* ---------- кнопки редакт-/удал- для владельца ---------- */}
+      {/* — кнопки владельца — */}
       {isPostOwner && !isEditing && (
         <div className="post-actions-buttons">
-          <button className="edit-btn" onClick={handleEditToggle}>
+          <button className="edit-btn" onClick={() => setIsEditing(true)}>
             <MdOutlineEdit size={24} />
           </button>
           <button className="delete-btn" onClick={() => setShowDeleteModal(true)}>
@@ -138,13 +132,13 @@ const PostCard = ({ post, onEdit, onDelete }) => {
         </div>
       )}
 
-      {/* ---------- модалка подтверждения удаления ---------- */}
+      {/* — модалка удаления — */}
       {showDeleteModal &&
         ReactDOM.createPortal(
           <div className="comment-modal-overlay">
             <div className="comment-modal-content">
               <p className="post-delete-confirm">
-                Вы уверены, что <br /> хотите удалить этот пост?
+                Вы уверены,<br />что хотите удалить этот пост?
               </p>
               <div className="comment-modal-buttons">
                 <button onClick={confirmDeletePost}>Да</button>
@@ -156,6 +150,4 @@ const PostCard = ({ post, onEdit, onDelete }) => {
         )}
     </div>
   );
-};
-
-export default PostCard;
+}
