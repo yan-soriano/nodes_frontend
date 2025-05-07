@@ -142,3 +142,10 @@
 .avatar-uploader {
     display: none;
 }
+
+.profile-post-container {
+    position: absolute;
+    width: 100%;
+    top: -14px;
+    left: 150px;
+}

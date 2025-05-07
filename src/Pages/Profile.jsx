@@ -1,10 +1,9 @@
 import '../Styles/Profile.css';
-import { TbLogout } from "react-icons/tb";
-import { BiEdit } from "react-icons/bi";
 import { useSelector, useDispatch } from 'react-redux';
 import { logout, setUser } from '../store/AuthSlice';
 import { useEffect, useState } from 'react';
 import { FaUpload } from "react-icons/fa";
+import Feed2 from '../Components/Feed2';
 
 function Profile() {
     const dispatch = useDispatch();
@@ -95,6 +94,9 @@ function Profile() {
                     </div>
                 </div>
             )}
+            <div className='profile-post-container'>
+                <Feed2 />
+            </div>
         </div>
     );
 }
