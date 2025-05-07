@@ -20,8 +20,10 @@
   .post-header {
     display: flex;
     align-items: center;
+    margin-left: -10px;
+    margin-top: -13px;
+    margin-bottom: 30px;
     gap: 12px;
-    margin-bottom: 20px;
   }
   
   .post-header img {
@@ -44,7 +46,7 @@
   
   .post-content {
     margin-top: -25px;
-    margin-left: 65px;
+    margin-left: 52px;
     font-family: 'SF Pro Text', sans-serif;
     font-weight: 500;
     font-size: 19px;
@@ -98,7 +100,7 @@
   
   .post-actions {
     margin-top: 20px;
-    margin-left: 60px;
+    margin-left: 50px;
     height: 50px;
     display: flex;
     gap: 18px;
@@ -137,11 +139,10 @@ button[type="send"] {
   
 .post-actions-buttons {
   position: absolute;
-  top: 16px;
-  right: 50px;
+  top: 15px;
+  right: 20px;
   display: flex;
   gap: 10px;
-  margin-top: 10px;
 }
 
 .edit-btn,
