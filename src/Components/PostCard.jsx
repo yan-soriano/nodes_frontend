@@ -3,6 +3,7 @@ import { FaRegHeart, FaHeart } from "react-icons/fa";
 import { MdDeleteOutline, MdOutlineEdit, MdOutlineSaveAlt, MdOutlineCancel } from "react-icons/md";
 import { useSelector } from "react-redux";
 import ReactDOM from "react-dom";
+import postContentImg from "../Images/content-img.webp"
 
 import Comments from "./Comments";
 import "../Styles/PostCard.css";
@@ -99,9 +100,12 @@ const PostCard = ({ post, onEdit, onDelete }) => {
           <button onClick={handleEditToggle}><MdOutlineCancel /></button>
         </div>
       ) : (
-        <div className="post-content">{post.content}</div>
+        <div className="post-content">{post.content}
+          <img src={postContentImg} className="post-img" />
+        </div>
+        
       )}
-
+      
       {/* ---------- действия (только лайк) ---------- */}
       <div className="post-actions">
         <button className="post-buttons" type="button" onClick={handleLike}>

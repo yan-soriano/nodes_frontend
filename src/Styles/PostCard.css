@@ -53,6 +53,7 @@
     line-height: 23px;
     letter-spacing: 0px;
     display: flex;
+    flex-direction: column;
     gap: 10px;
     color: #fff;
   }
@@ -171,4 +172,10 @@ button[type="send"] {
 .post-delete-confirm {
   text-align: center;
   color: #fff;
+}
+
+.post-img {
+  width: 320px;
+  height: 180px;
+  border-radius: 10px;
 }
