@@ -1,56 +1,62 @@
-import React, { useState, useEffect } from 'react';
-import "../Styles/ModeratorPage.css"
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import "../Styles/ModeratorPage.css";
 
-const PostList = () => {
+export default function ModeratorPage() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  /* ──────────── загрузка постов ──────────── */
   useEffect(() => {
-    
-    fetch('http://localhost:8080/api/posts')  
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Ошибка при загрузке данных');
-        }
-        return response.json();
+    fetch("http://localhost:8080/api/posts")
+      .then((res) => {
+        if (!res.ok) throw new Error("Ошибка при загрузке данных");
+        return res.json();
       })
-      .then(data => {
+      .then((data) => {
         setPosts(data);
         setLoading(false);
       })
-      .catch(error => {
-        setError(error);
+      .catch((err) => {
+        setError(err);
         setLoading(false);
       });
-  }, []);  
+  }, []);
 
+  /* ──────────── удаление ──────────── */
   const handleDelete = (postId) => {
-    if (window.confirm('Вы уверены, что хотите удалить этот пост?')) {
-      fetch(`http://localhost:8080/api/posts/${postId}`, {
-        method: 'DELETE',
+    if (!window.confirm("Вы уверены, что хотите удалить этот пост?")) return;
+    fetch(`http://localhost:8080/api/posts/${postId}`, { method: "DELETE" })
+      .then((res) => {
+        if (!res.ok) throw new Error("Ошибка при удалении поста");
+        setPosts((prev) => prev.filter((p) => p.postId !== postId));
       })
-        .then(response => {
-          if (!response.ok) {
-            throw new Error('Ошибка при удалении поста');
-          }
-          setPosts(posts.filter(post => post.postId !== postId));  
-        })
-        .catch(error => {
-          console.error('Ошибка при удалении:', error);
-        });
-    }
+      .catch((err) => console.error("Ошибка при удалении:", err));
   };
 
+  /* ──────────── рендер ──────────── */
   if (loading) return <div>Загрузка...</div>;
-  if (error) return <div>Ошибка: {error.message}</div>;
+  if (error)   return <div>Ошибка: {error.message}</div>;
 
   return (
     <div>
       <h1>Посты</h1>
+
+      {/* две кнопки-ссылки */}
+      <div className="button-container">
+        <Link to="/main" className="button-link home-link">
+          На главную
+        </Link>
+
+        <Link to="/bad-words" className="button-link">
+          Управление запрещёнными словами
+        </Link>
+      </div>
+
       <ul>
-        {posts.map(post => (
-          <li key={post.post_id}>
+        {posts.map((post) => (
+          <li key={post.postId}>
             <h2>{post.title}</h2>
             <p>Содержимое: {post.content}</p>
             <small>Автор: {post.authorName}</small>
@@ -62,6 +68,4 @@ const PostList = () => {
       </ul>
     </div>
   );
-};
-
-export default PostList;
+}

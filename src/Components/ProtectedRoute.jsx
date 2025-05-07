@@ -9,5 +9,10 @@ export default function ProtectedRoute({ children, allowedRoles }) {
     return <Navigate to="/login" replace />;
   }
 
+  // Если роли ограничены, проверяем их
+  if (allowedRoles && !allowedRoles.includes(user.role)) {
+    return <Navigate to="/" replace />; // Перенаправление, если роль не соответствует
+  }
+
   return children;
 }

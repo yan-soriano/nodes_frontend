@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom"; // Все импорты на верхнюю часть
 import Login from "./Pages/Login";
 import SignUp from "./Pages/SignUp";
 import ProtectedRoute from "./Components/ProtectedRoute";
@@ -8,10 +8,11 @@ import SearchPage from "./Pages/SearchPage";
 import Profile from "./Pages/Profile";
 import AdminPage from "./Pages/AdminPage";
 import ModeratorPage from "./Pages/ModeratorPage";
-import TabBar from './TabBar'
-import Chats from './Pages/Chats'
+import TabBar from './TabBar';
+import Chats from './Pages/Chats';
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer } from "react-toastify";
+import BadWordController from "./Pages/BadWordController"; // Добавьте импорт компонента BadWordController
 
 function App() {
   return (
@@ -22,7 +23,6 @@ function App() {
 }
 
 function AppRoutes() {
-  
   const location = useLocation(); 
   const isLoginPage = location.pathname === '/login';
   const isSignUpPage = location.pathname === '/signUp';
@@ -79,7 +79,6 @@ function AppRoutes() {
               </ProtectedRoute>
             } 
           />
-
           <Route 
             path="/moderator"  
             element={
@@ -87,6 +86,16 @@ function AppRoutes() {
                 <ModeratorPage />
               </ProtectedRoute>
             } 
+          />
+
+          {/* Добавьте маршрут для BadWordController */}
+          <Route
+            path="/bad-words"
+            element={
+              <ProtectedRoute allowedRoles={['MODERATOR', 'ADMIN']}>
+                <BadWordController />
+              </ProtectedRoute>
+            }
           />
 
           {/* Фолбэк: редирект на /login */}

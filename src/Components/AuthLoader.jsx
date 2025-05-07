@@ -7,6 +7,7 @@ export default function AuthLoader({ children }) {
 
   useEffect(() => {
     const user = localStorage.getItem("user");
+
     if (user) {
       try {
         const parsedUser = JSON.parse(user);
@@ -14,6 +15,8 @@ export default function AuthLoader({ children }) {
         console.log("Restored user from localStorage:", parsedUser);
       } catch (err) {
         console.error("Failed to parse user from localStorage:", err);
+        // Возможно, нужно очистить localStorage в случае ошибки
+        localStorage.removeItem("user");
       }
     }
   }, [dispatch]);
