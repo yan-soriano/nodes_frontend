@@ -1,5 +1,4 @@
-// src/Components/PostCard.jsx
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
 import {
   MdDeleteOutline,
@@ -16,7 +15,36 @@ import "../Styles/PostCard.css";
 const API = "http://localhost:8080";
 
 /* ───────────────────────────────────────── */
+// 🔹 Hook: автоплей + пауза, пока клип в зоне видимости
+function useAutoplayOnScreen(threshold = 0.25) {
+  const ref = useRef(null);
 
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    // гарантируем старт из паузы (iOS может отклонить autoplay)
+    el.pause();
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.play().catch(() => {});
+        } else {
+          el.pause();
+        }
+      },
+      { threshold }
+    );
+
+    io.observe(el);
+    return () => io.disconnect();
+  }, [threshold]);
+
+  return ref;
+}
+
+/* ───────────────────────────────────────── */
 export default function PostCard({ post, onEdit, onDelete }) {
   const currentUser = useSelector((s) => s.auth.user);
 
@@ -27,25 +55,24 @@ export default function PostCard({ post, onEdit, onDelete }) {
   const [avatarPath, setAvatarPath] = useState(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
-  const isPostOwner = currentUser && post.authorId === currentUser.id;
+  const isPostOwner =
+    currentUser && Number(post.authorId) === Number(currentUser.id);
 
   /* ---------- лайк / дизлайк ---------- */
   const handleLike = async () => {
     if (!currentUser) return;
-    const res = await fetch(
-      `${API}/api/posts/${post.postId}/like?userId=${currentUser.id}`,
-      { method: "PUT" }
-    );
-    if (res.ok) {
-      setLikesCount(await res.json());
-      setLiked((p) => !p);
+    try {
+      const res = await fetch(
+        `${API}/api/posts/${post.postId}/like?userId=${currentUser.id}`,
+        { method: "PUT" }
+      );
+      if (res.ok) {
+        setLikesCount(await res.json());
+        setLiked((p) => !p);
+      }
+    } catch (e) {
+      console.error(e);
     }
-  };
-
-  /* ---------- редактирование ---------- */
-  const saveEdit = () => {
-    if (currentUser) onEdit(post.postId, updatedContent, currentUser.id);
-    setIsEditing(false);
   };
 
   /* ---------- аватар ---------- */
@@ -63,8 +90,10 @@ export default function PostCard({ post, onEdit, onDelete }) {
   /* ---------- helper для медиа ---------- */
   const isVideo = (url) => /\.(mp4|webm|ogg|mov)$/i.test(url);
   const mediaUrl = post.mediaUrl
-    ? post.mediaUrl.startsWith("/") ? `${API}${post.mediaUrl}` : post.mediaUrl
-    : null;  // защищаемся, если бекенд вернёт абсолютный URL
+    ? post.mediaUrl.startsWith("/")
+      ? `${API}${post.mediaUrl}`
+      : post.mediaUrl
+    : null;
 
   /* ---------- удаление ---------- */
   const confirmDeletePost = () => {
@@ -72,67 +101,105 @@ export default function PostCard({ post, onEdit, onDelete }) {
     setShowDeleteModal(false);
   };
 
+  /* ---------- компонент воспроизведения видео ---------- */
+  const VideoPlayer = ({ src }) => {
+    const ref = useAutoplayOnScreen();
+    return (
+      <div className="video-wrapper">
+        <video
+          ref={ref}
+          src={src}
+          muted            /* mute → браузер разрешит autoplay */
+          loop
+          playsInline
+          preload="metadata"
+          autoPlay         /* ⬅️ добавили обязательный атрибут */
+          controls         /* пользователь может включить звук */
+        />
+      </div>
+    );
+  };
+
   /* ──────────── UI ──────────── */
   return (
     <div className="post-card">
-      {/* — шапка — */}
+      {/* — шапка — */}
       <div className="post-header">
         <img src={avatarUrl} alt="avatar" />
         <div>
-          <div className="post-author">{post.authorName || "Автор неизвестен"}</div>
-          <div className="post-date">{new Date(post.createdAt).toLocaleDateString()}</div>
+          <div className="post-author">
+            {post.authorName || "Автор неизвестен"}
+          </div>
+          <div className="post-date">
+            {new Date(post.createdAt).toLocaleDateString()}
+          </div>
         </div>
       </div>
 
-      {/* — контент — */}
+      {/* — контент — */}
       {isEditing ? (
         <div className="post-content">
           <textarea
             value={updatedContent}
             onChange={(e) => setUpdatedContent(e.target.value)}
           />
-          <button onClick={saveEdit}><MdOutlineSaveAlt /></button>
-          <button onClick={() => setIsEditing(false)}><MdOutlineCancel /></button>
+          <button
+            onClick={() => {
+              onEdit(post.postId, updatedContent, currentUser?.id);
+              setIsEditing(false);
+            }}
+          >
+            <MdOutlineSaveAlt />
+          </button>
+          <button onClick={() => setIsEditing(false)}>
+            <MdOutlineCancel />
+          </button>
         </div>
       ) : (
         <div className="post-content">
           {post.content}
 
           {/* медиа, если пришло с бэкенда */}
-          {mediaUrl && (
-            isVideo(mediaUrl) ? (
-              <video src={mediaUrl} controls className="post-media" />
+          {mediaUrl &&
+            (isVideo(mediaUrl) ? (
+              <VideoPlayer src={mediaUrl} />
             ) : (
-              <img  src={mediaUrl} alt="media" className="post-media" />
-            )
-          )}
+              <img src={mediaUrl} alt="media" className="post-media" />
+            ))}
         </div>
       )}
 
-      {/* — лайк — */}
+      {/* — лайк — */}
       <div className="post-actions">
         <button className="post-buttons" onClick={handleLike}>
-          {liked ? <FaHeart size={25} color="red" /> : <FaRegHeart size={25} color="#fff" />}
+          {liked ? (
+            <FaHeart size={25} color="red" />
+          ) : (
+            <FaRegHeart size={25} color="#fff" />
+          )}
         </button>
         <span className="likes-count">{likesCount}</span>
       </div>
 
-      {/* — комментарии — */}
+      {/* — комментарии — */}
       <Comments postId={post.postId} currentUser={currentUser} />
 
-      {/* — кнопки владельца — */}
+      {/* — кнопки владельца — */}
       {isPostOwner && !isEditing && (
         <div className="post-actions-buttons">
           <button className="edit-btn" onClick={() => setIsEditing(true)}>
             <MdOutlineEdit size={24} />
           </button>
-          <button className="delete-btn" onClick={() => setShowDeleteModal(true)}>
+          <button
+            className="delete-btn"
+            onClick={() => setShowDeleteModal(true)}
+          >
             <MdDeleteOutline size={24} />
           </button>
         </div>
       )}
 
-      {/* — модалка удаления — */}
+      {/* — модалка удаления — */}
       {showDeleteModal &&
         ReactDOM.createPortal(
           <div className="comment-modal-overlay">

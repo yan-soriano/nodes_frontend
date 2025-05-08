@@ -1,207 +1,164 @@
 /* src/Styles/PostCard.css */
 
+/* ───────────────────────── Card shell ───────────────────────── */
 .post-card {
-    width: 826px;
-    border-radius: 34px;
-    background: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
-    display: flex;
-    flex-direction: column;
-    padding: 24px;
-    box-sizing: border-box;
-    transition: transform 0.2s ease;
-    height: auto; 
-  }
-  
-  .post-card:hover {
-    transform: translateY(-2px);
-  }
-  
-  .post-header {
-    display: flex;
-    align-items: center;
-    margin-left: -10px;
-    margin-top: -13px;
-    margin-bottom: 30px;
-    gap: 12px;
-  }
-  
-  .post-header img {
-    margin-top: -10px;
-    border-radius: 50%;
-    width: 50px;
-    height: 50px;
-  }
-  
-  .post-author {
-    font-weight: bold;
-    font-size: 1.3em; /* Увеличиваем размер шрифта */
-  }
-  
-  .post-date {
-    margin-top: 5px;
-    font-size: 1.1em;
-    color: #bbb;
-  }
-  
-  .post-content {
-    margin-top: -25px;
-    margin-left: 52px;
-    font-family: 'SF Pro Text', sans-serif;
-    font-weight: 500;
-    font-size: 19px;
-    line-height: 23px;
-    letter-spacing: 0px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    color: #fff;
-  }
-
-  .post-content textarea {
-    width: 620px;
-    height: 45px;
-    border-radius: 15px;
-    box-sizing: border-box;
-    padding-top: 10px;
-    padding-left: 20px;
-    color: #fff;
-    background: rgba(208, 208, 208, 0.5);
-    background-blend-mode: luminosity;
-    background: rgba(0, 0, 0, 0.1);
-    box-shadow: 1px 1.5px 4px 0px rgba(0, 0, 0, 0.1) inset;
-
-    box-shadow: 1px 1.5px 4px 0px rgba(0, 0, 0, 0.08) inset;
-    
-    box-shadow: 0px -0.5px 1px 0px rgba(255, 255, 255, 0.25) inset;
-    
-    box-shadow: 0px -0.5px 1px 0px rgba(255, 255, 255, 0.3) inset;
-  }
-
-  .post-content button {
-    all: unset;
-    margin-top: 9px;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.07);
-    background-blend-mode: color-dodge;
-    background: rgba(94, 94, 94, 0.18);
-    border-radius: 50%;
-    transition: background 0.3s ease, transform 0.3s ease;
-  }
-
-  .post-content button:hover {
-    background: rgba(255, 255, 255, 0.1); 
-    transform: scale(1.05); 
-  }
-  
-  .post-actions {
-    margin-top: 20px;
-    margin-left: 50px;
-    height: 50px;
-    display: flex;
-    gap: 18px;
-  }
-  
-  .post-buttons {
-    all: unset;
-    width: 50px;
-    height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    border-style: none;
-    background: rgba(255, 255, 255, 0.07);
-    background-blend-mode: color-dodge;
-    background: rgba(94, 94, 94, 0.18);
-    border-radius: 50%;
-    transition: background 0.3s ease, transform 0.3s ease;
-    z-index: 0;
-}
-
-button[type="send"] {
-  margin-left: 50px;
-}
-
-.likes-count {
-  margin-top: 17px;
-  margin-left: -10px;
-}
-
-.post-buttons:hover {
-  background: rgba(255, 255, 255, 0.1); 
-  transform: scale(1.05); 
-}
-  
-.post-actions-buttons {
-  position: absolute;
-  top: 15px;
-  right: 20px;
+  width: 826px;
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
   display: flex;
+  flex-direction: column;
+  padding: 24px;
+  box-sizing: border-box;
+  transition: transform 0.2s ease;
+  height: auto;
+}
+
+.post-card:hover { transform: translateY(-2px); }
+
+/* ───────────────────────── Header ───────────────────────── */
+.post-header {
+  display: flex;
+  align-items: center;
+  margin-left: -10px;
+  margin-top: -13px;
+  margin-bottom: 30px;
+  gap: 12px;
+}
+
+.post-header img {
+  margin-top: -10px;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+}
+
+.post-author      { font-weight: 700; font-size: 1.3em; }
+.post-date        { margin-top: 5px; font-size: 1.1em; color: #bbb; }
+
+/* ───────────────────────── Body ───────────────────────── */
+.post-content {
+  margin: -25px 0 0 52px;
+  padding-right: 52px;            /* симметричный отступ для центровки */
+  font-family: 'SF Pro Text', sans-serif;
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 23px;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
-}
-
-.edit-btn,
-.delete-btn {
-  all: unset;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-style: none;
-    background: rgba(255, 255, 255, 0.07);
-    background-blend-mode: color-dodge;
-    background: rgba(94, 94, 94, 0.18);
-    border-radius: 50%;
-    cursor: pointer;
-    transition: background 0.3s ease, transform 0.3s ease;
-}
-
-.edit-btn:hover,
-.delete-btn:hover {
-  background: rgba(255, 255, 255, 0.1); 
-  transform: scale(1.05); 
-}
-
-.post-delete-confirm {
-  text-align: center;
   color: #fff;
 }
 
-.post-img {
-  width: 320px;
-  height: 180px;
-  border-radius: 10px;
+.post-content textarea {
+  width: 620px;
+  height: 45px;
+  padding: 10px 0 0 20px;
+  box-sizing: border-box;
+  border-radius: 15px;
+  color: #fff;
+  background: rgba(0,0,0,.1);
+  box-shadow:
+    1px 1.5px 4px 0 rgba(0,0,0,.08) inset,
+    0 -0.5px 1px 0 rgba(255,255,255,.3) inset;
 }
 
+.post-content button {
+  all: unset;
+  margin-top: 9px;
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: rgba(94, 94, 94, 0.18);
+  transition: background .3s, transform .3s;
+}
+.post-content button:hover { background: rgba(255,255,255,.1); transform: scale(1.05); }
+
+/* ───────────────────────── Like line ───────────────────────── */
+.post-actions {
+  margin: 20px 0 0 50px;
+  height: 50px;
+  display: flex;
+  gap: 18px;
+}
+
+.post-buttons {
+  all: unset;
+  width: 50px; height: 50px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  background: rgba(94, 94, 94, 0.18);
+  border-radius: 50%;
+  transition: background .3s, transform .3s;
+}
+.post-buttons:hover { background: rgba(255,255,255,.1); transform: scale(1.05); }
+
+.likes-count { margin: 17px 0 0 -10px; }
+
+/* ───────────────────────── Owner buttons ───────────────────────── */
+.post-actions-buttons {
+  position: absolute; top: 15px; right: 20px;
+  display: flex; gap: 10px;
+}
+
+.edit-btn, .delete-btn {
+  all: unset;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  background: rgba(94, 94, 94, 0.18);
+  border-radius: 50%;
+  transition: background .3s, transform .3s;
+}
+.edit-btn:hover, .delete-btn:hover { background: rgba(255,255,255,.1); transform: scale(1.05); }
+
+/* ───────────────────────── Delete modal ───────────────────────── */
+.post-delete-confirm { text-align: center; color: #fff; }
+
+/* ───────────────────────── Media (images) ───────────────────────── */
+img.post-media {
+  width: 500px;
+  height: 500px;
+  max-width: 100%;              /* адаптивно в узкой карточке */
+  display: block;               /* чтобы margin auto сработал */
+  margin: 16px auto;            /* центрируем и даём сверху/снизу по 16px */
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* ───────────────────────── Media (gallery) ───────────────────────── */
 .img-container {
   display: flex;
   flex-direction: row;
   gap: 8px;
-  overflow-x: scroll;
+  overflow-x: auto;
 }
-/* -- PostCard.css -- */
-.post-media {
-  /* растягиваем по ширине карточки */
-  width: 320px;          /* ← главное изменение */
-  height: 180px;    /* чтобы не «сломать» ленту сверхвысокими фото */
+
+/* ───────────────────────── Video wrapper ───────────────────────── */
+.video-wrapper {
+  width: 480px;
+  max-width: 100%;              /* не ломаем на мобилке */
+  margin: 16px auto;            /* центр относительно карточки */
+  position: relative;
+  overflow: hidden;
   border-radius: 12px;
-  object-fit: cover;    /* обрезаем, если картинка слишком узкая/высокая */
 }
-.post-media[type="video"],
-video.post-media {
+
+.video-wrapper video {
   width: 100%;
   height: auto;
-  max-height: 500px;
-  border-radius: 12px;
-  object-fit: contain;   /* для видео обычно лучше “contain” */
+  display: block;
+  object-fit: cover;
 }
 
+/* fallback для старой разметки */
+video.post-media,
+.post-media[type="video"] {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
 
-
+/* ───────────────────────── Misc ───────────────────────── */
+button[type="send"] { margin-left: 50px; }
