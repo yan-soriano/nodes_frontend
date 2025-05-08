@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { setUser } from "../store/AuthSlice";
 import styles from "../Styles/LoginForm.module.css";
+import { toast } from "react-toastify";
 
 export default function LoginForm() {
   const [email, setEmail] = useState('');
@@ -29,7 +30,7 @@ export default function LoginForm() {
       });
 
       if (!response.ok) {
-        throw new Error("Invalid credentials");
+        throw new Error("");
       }
 
       const userData = await response.json();
@@ -52,6 +53,7 @@ export default function LoginForm() {
 
     } catch (error) {
       setError(error.message);
+      toast.error("Неправильные данные для входа");
     }
   };
 
