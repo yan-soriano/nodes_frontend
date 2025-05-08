@@ -8,6 +8,7 @@ import {
 } from "react-icons/md";
 import { useSelector } from "react-redux";
 import ReactDOM from "react-dom";
+import { toast } from "react-toastify";
 
 import Comments from "./Comments";
 import "../Styles/PostCard.css";
@@ -95,10 +96,18 @@ export default function PostCard({ post, onEdit, onDelete }) {
     : null;
 
   /* ---------- удаление ---------- */
-  const confirmDeletePost = () => {
-    onDelete(post.postId);
-    setShowDeleteModal(false);
+  const confirmDeletePost = async () => {
+    try {
+      await onDelete(post.postId);
+      toast.success('Пост успешно удалён ✅');
+    } catch (e) {
+      toast.error('Ошибка при удалении поста ❌');
+      console.error(e);
+    } finally {
+      setShowDeleteModal(false);
+    }
   };
+  
 
   /* ---------- компонент воспроизведения видео ---------- */
   const VideoPlayer = ({ src }) => {

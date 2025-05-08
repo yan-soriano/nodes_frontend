@@ -4,6 +4,7 @@ import { logout, setUser } from '../store/AuthSlice';
 import { useEffect, useState } from 'react';
 import { FaUpload } from 'react-icons/fa';
 import Feed2 from '../Components/Feed2';
+import { toast } from 'react-toastify';
 
 const API = 'http://localhost:8080';
 
@@ -63,8 +64,10 @@ function Profile() {
       const updatedUser = await res.json();
       dispatch(setUser(updatedUser));
       setShowAvatarModal(false);
+      toast.success("Фото профилья успешно загружен");
     } catch (e) {
       console.error('Ошибка загрузки аватарки:', e);
+      toast.error("Ошибка загрузки аватарки");
     }
   };
 
@@ -85,6 +88,7 @@ function Profile() {
       const updated = await res.json();
       dispatch(setUser(updated));
       setShowBioModal(false);
+      toast.success("Описание профилья успешно обновлен");
     } catch (e) {
       console.error('Ошибка сохранения био:', e);
     }
