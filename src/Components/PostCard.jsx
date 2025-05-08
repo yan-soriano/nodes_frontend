@@ -58,7 +58,6 @@ export default function PostCard({ post, onEdit, onDelete }) {
   const isPostOwner =
     currentUser && Number(post.authorId) === Number(currentUser.id);
 
-  /* ---------- лайк / дизлайк ---------- */
   const handleLike = async () => {
     if (!currentUser) return;
     try {
