@@ -136,6 +136,21 @@ export default function PostCard({ post, onEdit, onDelete }) {
         </div>
       </div>
 
+      {/* — кнопки владельца — */}
+      {isPostOwner && !isEditing && (
+        <div className="post-actions-buttons">
+          <button className="edit-btn" onClick={() => setIsEditing(true)}>
+            <MdOutlineEdit size={24} />
+          </button>
+          <button
+            className="delete-btn"
+            onClick={() => setShowDeleteModal(true)}
+          >
+            <MdDeleteOutline size={24} />
+          </button>
+        </div>
+      )}
+
       {/* — контент — */}
       {isEditing ? (
         <div className="post-content">
@@ -183,21 +198,6 @@ export default function PostCard({ post, onEdit, onDelete }) {
 
       {/* — комментарии — */}
       <Comments postId={post.postId} currentUser={currentUser} />
-
-      {/* — кнопки владельца — */}
-      {isPostOwner && !isEditing && (
-        <div className="post-actions-buttons">
-          <button className="edit-btn" onClick={() => setIsEditing(true)}>
-            <MdOutlineEdit size={24} />
-          </button>
-          <button
-            className="delete-btn"
-            onClick={() => setShowDeleteModal(true)}
-          >
-            <MdDeleteOutline size={24} />
-          </button>
-        </div>
-      )}
 
       {/* — модалка удаления — */}
       {showDeleteModal &&

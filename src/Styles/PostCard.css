@@ -12,6 +12,7 @@
   box-sizing: border-box;
   transition: transform 0.2s ease;
   height: auto;
+  position: relative;               /* 🔹 якорь для абсолютных кнопок */
 }
 
 .post-card:hover { transform: translateY(-2px); }
@@ -80,26 +81,45 @@
   height: 50px;
   display: flex;
   gap: 18px;
+  position: relative;
+  z-index: 10;
+  /* 🔑 не перехватываем клики, передаём их дочерним .post-buttons */
+  pointer-events: none;
 }
 
 .post-buttons {
   all: unset;
-  width: 50px; height: 50px;
-  display: flex; align-items: center; justify-content: center;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   background: rgba(94, 94, 94, 0.18);
   border-radius: 50%;
   transition: background .3s, transform .3s;
+  /* 🔑 именно кнопка ловит клики */
+  pointer-events: auto;
+  z-index: 11;
 }
 .post-buttons:hover { background: rgba(255,255,255,.1); transform: scale(1.05); }
 
 .likes-count { margin: 17px 0 0 -10px; }
 
-/* ───────────────────────── Owner buttons ───────────────────────── */
+/* ───────────────────────── Owner buttons ───────────────────────── */ 
 .post-actions-buttons {
-  position: absolute; top: 15px; right: 20px;
-  display: flex; gap: 10px;
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;       /* кнопки прижимаются вправо */
+  gap: 12px;
+  z-index: 9999;
+  pointer-events: auto;
+  width: max-content;          /* ← 🔥 КРИТИЧНО: не даём растягиваться */
 }
+
 
 .edit-btn, .delete-btn {
   all: unset;
@@ -142,6 +162,7 @@ img.post-media {
   position: relative;
   overflow: hidden;
   border-radius: 12px;
+  z-index: 1;                   /* ниже лайков */
 }
 
 .video-wrapper video {
