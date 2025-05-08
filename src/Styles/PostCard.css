@@ -46,7 +46,7 @@
   font-size: 19px;
   line-height: 23px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 10px;
   color: #fff;
 }

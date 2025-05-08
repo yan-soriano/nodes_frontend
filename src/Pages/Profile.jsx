@@ -107,9 +107,9 @@ function Profile() {
         <p className="nickName">@{user.email.split('@')[0]}</p>
 
         {/* био */}
-        <p className="description">
+        <button className="description" onClick={openBioModal}>
           {user.bio?.trim() ? user.bio : 'Расскажите о себе…'}
-        </p>
+        </button>
 
         <div className="profile-btn">
           <button
@@ -117,9 +117,6 @@ function Profile() {
             onClick={() => setShowAvatarModal(true)}
           >
             Edit avatar
-          </button>
-          <button className="profile-btn-action" onClick={openBioModal}>
-            Edit bio
           </button>
           <button className="profile-btn-action" onClick={handleLogout}>
             Logout
