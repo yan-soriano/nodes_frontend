@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import "../Styles/SearchPage.css";
+import { toast } from "react-toastify";
 
 export default function SearchPage() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -69,8 +70,7 @@ export default function SearchPage() {
       if (!response.ok) {
         throw new Error("Ошибка создания чата");
       }
-
-      alert("Чат успешно создан!");
+      toast.success("Чат создан");
     } catch (error) {
       console.error("Ошибка при создании чата:", error);
       alert("Ошибка создания чата");
