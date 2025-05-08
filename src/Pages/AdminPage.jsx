@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from "react-router-dom";
 import '../Styles/AdminPage.css';
 import { toast } from 'react-toastify';
 
 const AdminPage = () => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [successMessage, setSuccessMessage] = useState(null);
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -75,10 +75,10 @@ const AdminPage = () => {
 
   return (
     <div>
+      <Link to="/main">
+        <button>На главную</button>
+      </Link>
       <h1>Управление пользователями</h1>
-
-      {successMessage && <div className="success-message">{successMessage}</div>}
-
       <table>
         <thead>
           <tr>
