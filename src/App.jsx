@@ -82,7 +82,7 @@ function AppRoutes() {
           <Route 
             path="/moderator"  
             element={
-              <ProtectedRoute allowedRoles={['MODERATOR', 'ADMIN']}>
+              <ProtectedRoute allowedRoles={['MODERATOR']}>
                 <ModeratorPage />
               </ProtectedRoute>
             } 
