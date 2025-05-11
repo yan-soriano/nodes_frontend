@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { useSelector } from "react-redux";
 import PostCard from "./PostCard";
 import "../Styles/Main.css";
@@ -11,32 +11,42 @@ export default function Feed() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  /* ---------- загрузка постов ---------- */
+  // Вынесли fetchPosts в отдельную функцию
+  const fetchPosts = useCallback(async () => {
+    if (!currentUser) return;
+    setLoading(true);
+    try {
+      const response = await fetch(
+        `${API}/api/posts?userId=${currentUser.id}`
+      );
+      if (!response.ok) throw new Error("Сервер вернул ошибку");
+      let data = await response.json();
+      data.sort(
+        (a, b) => new Date(b.publishedAt) - new Date(a.publishedAt)
+      );
+      setPosts(data);
+      setError(null);
+    } catch (err) {
+      setError("Не удалось загрузить посты. Попробуйте позже.");
+      console.error("Ошибка при загрузке постов:", err);
+    } finally {
+      setLoading(false);
+    }
+  }, [currentUser]);
+
+  // Монтируем: загружаем посты и подписываемся на событие
   useEffect(() => {
-    const fetchPosts = async () => {
-      if (!currentUser) return;
-      try {
-        const response = await fetch(
-          `${API}/api/posts?userId=${currentUser.id}`
-        );
-        if (!response.ok) throw new Error("Сервер вернул ошибку");
-        let data = await response.json();
+    fetchPosts();
 
-        // Сортировка по дате публикации: от новых к старым
-        data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-
-        setPosts(data);
-        setError(null);
-      } catch (err) {
-        setError("Не удалось загрузить посты. Попробуйте позже.");
-        console.error("Ошибка при загрузке постов:", err);
-      } finally {
-        setLoading(false);
-      }
+    const handleNewPost = () => {
+      fetchPosts();
     };
 
-    fetchPosts();
-  }, [currentUser]);
+    window.addEventListener("postCreated", handleNewPost);
+    return () => {
+      window.removeEventListener("postCreated", handleNewPost);
+    };
+  }, [fetchPosts]);
 
   /* ---------- редактирование ---------- */
   const handleEditPost = async (postId, updatedContent, authorId) => {

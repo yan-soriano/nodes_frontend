@@ -1,4 +1,3 @@
-// =============== ModalPost.jsx (обновлён для multipart upload) ===============
 import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import styles from "./ModalPost.module.css";
@@ -12,7 +11,7 @@ const API = "http://localhost:8080";
 
 export default function ModalPost({ onClose }) {
   const [text, setText] = useState("");
-  const [file, setFile] = useState(null);               // 🔹 выбранный медиа‑файл
+  const [file, setFile] = useState(null);
   const user = useSelector((state) => state.auth.user);
   const [avatarPath, setAvatarPath] = useState(null);
 
@@ -54,12 +53,14 @@ export default function ModalPost({ onClose }) {
     try {
       const response = await fetch(`${API}/api/posts`, {
         method: "POST",
-        body: fd,                // ⬅️  браузер сам выставит boundary
+        body: fd,
       });
 
       if (!response.ok) throw new Error("Ошибка при отправке поста");
 
       toast.success("Пост успешно опубликован!");
+      // Уведомляем Feed о новом посте
+      window.dispatchEvent(new Event("postCreated"));
       onClose();
     } catch (err) {
       console.error("Ошибка при публикации:", err);
