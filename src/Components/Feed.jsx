@@ -6,7 +6,7 @@ import "../Styles/Main.css";
 const API = "http://localhost:8080";
 
 export default function Feed() {
-  const currentUser = useSelector((state) => state.auth.user);   // 👈 берем юзера
+  const currentUser = useSelector((state) => state.auth.user);
   const [posts, setPosts] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -14,13 +14,17 @@ export default function Feed() {
   /* ---------- загрузка постов ---------- */
   useEffect(() => {
     const fetchPosts = async () => {
-      if (!currentUser) return;          // ждём, пока auth восстановится
+      if (!currentUser) return;
       try {
         const response = await fetch(
-          `${API}/api/posts?userId=${currentUser.id}`  // 👈 добавили userId
+          `${API}/api/posts?userId=${currentUser.id}`
         );
         if (!response.ok) throw new Error("Сервер вернул ошибку");
-        const data = await response.json();
+        let data = await response.json();
+
+        // Сортировка по дате публикации: от новых к старым
+        data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
         setPosts(data);
         setError(null);
       } catch (err) {
@@ -32,7 +36,7 @@ export default function Feed() {
     };
 
     fetchPosts();
-  }, [currentUser]);                      // 👈 перезагрузка, когда auth появится
+  }, [currentUser]);
 
   /* ---------- редактирование ---------- */
   const handleEditPost = async (postId, updatedContent, authorId) => {
