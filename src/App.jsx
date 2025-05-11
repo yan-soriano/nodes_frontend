@@ -92,7 +92,7 @@ function AppRoutes() {
           <Route
             path="/bad-words"
             element={
-              <ProtectedRoute allowedRoles={['MODERATOR', 'ADMIN']}>
+              <ProtectedRoute allowedRoles={['MODERATOR']}>
                 <BadWordController />
               </ProtectedRoute>
             }
