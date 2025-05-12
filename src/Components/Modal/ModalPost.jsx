@@ -3,7 +3,7 @@ import { useSelector } from "react-redux";
 import styles from "./ModalPost.module.css";
 import { IoMdClose } from "react-icons/io";
 import { MdPublish } from "react-icons/md";
-import profileImg from "../../Images/profile.jpg";
+import profileImg from "../../Images/profile.png";
 import { toast } from "react-toastify";
 import { FaUpload } from "react-icons/fa";
 
