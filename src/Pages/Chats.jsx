@@ -8,15 +8,15 @@ function Chats() {
     const [selectedConversationId, setSelectedConversationId] = useState(null);
     const [messages, setMessages] = useState([]);
 
-    // Функция для выбора чата
+    // функция для выбора чата
     const handleSelectConversation = async (conversationId) => {
         setSelectedConversationId(conversationId);
 
-        // Загружаем сообщения для выбранного чата
+        // загружаем сообщения для выбранного чата
         const response = await fetch(`http://localhost:8080/api/messages/conversation/${conversationId}`);
         if (response.ok) {
             const data = await response.json();
-            setMessages(data); // Сохраняем сообщения в состояние
+            setMessages(data); // сохраняем сообщения в состояние
         }
     };
 

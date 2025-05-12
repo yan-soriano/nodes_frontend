@@ -128,7 +128,7 @@ function Profile() {
         </div>
       </div>
 
-      {/* 🌌 модалка авы */}
+      {/* модалка авы */}
       {showAvatarModal && (
         <div className="modal-overlay">
           <div className="upload-content">
@@ -161,7 +161,7 @@ function Profile() {
         </div>
       )}
 
-      {/* 🌌 модалка БИО */}
+      {/* модалка БИО */}
       {showBioModal && (
         <div className="modal-overlay">
           <div className="upload-content">

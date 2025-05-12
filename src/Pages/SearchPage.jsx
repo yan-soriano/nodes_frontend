@@ -7,10 +7,10 @@ export default function SearchPage() {
   const [recommendedUsers, setRecommendedUsers] = useState([]);
   const [foundUsers, setFoundUsers]   = useState([]);
   const [foundPosts, setFoundPosts]   = useState([]);
-  const [existingChats, setExistingChats] = useState({});   // { otherUserId: true }
-  const userId = useSelector((s) => s.auth.user?.id);       // текущий пользователь
+  const [existingChats, setExistingChats] = useState({});   
+  const userId = useSelector((s) => s.auth.user?.id);     
 
-  /* ---------- 1. рекомендации ---------- */
+  //рекомендации
   useEffect(() => {
     fetch("http://localhost:8080/api/users")
       .then(r => r.json())
@@ -19,7 +19,7 @@ export default function SearchPage() {
       .catch(e => console.error("Ошибка загрузки пользователей", e));
   }, []);
 
-  /* ---------- 2. все беседы пользователя ---------- */
+  //все беседы пользователя
   useEffect(() => {
     if (!userId) return;
     fetch(`http://localhost:8080/api/conversations/user/${userId}`)
@@ -28,7 +28,6 @@ export default function SearchPage() {
         return r.json();
       })
       .then(convos => {
-        // convos: [{user1:{id:…}, user2:{id:…}, …}]  или user1Id/user2Id
         const map = {};
         convos.forEach(c => {
           const u1 = c.user1?.id ?? c.user1Id;
@@ -41,7 +40,7 @@ export default function SearchPage() {
       .catch(e => console.error("Ошибка загрузки бесед", e));
   }, [userId]);
 
-  /* ---------- 3. поиск ---------- */
+  //search
   useEffect(() => {
     if (searchTerm.trim() === "") {
       setFoundUsers([]);
@@ -63,7 +62,7 @@ export default function SearchPage() {
       .catch(e => console.error("Ошибка поиска постов", e));
   }, [searchTerm]);
 
-  /* ---------- 4. создать чат ---------- */
+  //создать чат 
   const handleAddChat = async (otherId) => {
     if (!userId || otherId === userId) return;
     try {
@@ -82,7 +81,6 @@ export default function SearchPage() {
 
   const displayedUsers = searchTerm ? foundUsers : recommendedUsers;
 
-  /* ---------- 5. UI ---------- */
   return (
     <div className="search-page">
       <div className="search-box">

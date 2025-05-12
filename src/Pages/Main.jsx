@@ -1,6 +1,6 @@
-// src/Pages/Main.js
+
 import React from "react";
-import Feed from "../Components/Feed"; // Импортируем компонент Feed
+import Feed from "../Components/Feed"; 
 import "../Styles/Main.css";
 
 export default function Main() {

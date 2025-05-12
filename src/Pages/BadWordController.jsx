@@ -1,4 +1,4 @@
-// src/components/BadWordController.jsx
+
 import React, { useState, useEffect, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -6,14 +6,14 @@ import {
   addBannedWord,
   removeBannedWord,
 } from "../store/bannedWordsSlice";
-import { useNavigate } from "react-router-dom";         // ← добавили
+import { useNavigate } from "react-router-dom";         
 import "../Styles/BadWordController.css";
 
 const API_ROOT = "http://localhost:8080/api/banned-words";
 
 export default function BadWordController() {
   const dispatch   = useDispatch();
-  const navigate   = useNavigate();                     // ← создаём navigate
+  const navigate   = useNavigate();                     
   const bannedWords = useSelector((s) => s.bannedWords.bannedWords);
 
   const [newWord, setNewWord] = useState("");
@@ -63,11 +63,11 @@ export default function BadWordController() {
       if (!res.ok) throw new Error("Ошибка при добавлении слова");
 
       const saved = await res.json();
-      dispatch(addBannedWord(saved));           // мгновенный показ
+      dispatch(addBannedWord(saved));           
       setNewWord("");
       setSuccess(`«${word}» добавлено`);
       setError("");
-      await refresh();                          // подтягиваем «правду»
+      await refresh();                          
     } catch (e) {
       setError((e).message);
     }
