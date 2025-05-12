@@ -1,4 +1,4 @@
-import styles from "./Sidebar.module.css"; // ⬅️ без ../../
+import styles from "./Sidebar.module.css"; 
 import homeIcon from "../../Images/home.png";
 import { useNavigate } from "react-router-dom";
 

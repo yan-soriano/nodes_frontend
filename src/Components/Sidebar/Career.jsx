@@ -1,4 +1,4 @@
-import styles from "./Sidebar.module.css"; // ⬅️ без ../../
+import styles from "./Sidebar.module.css";
 import careerIcon from "../../Images/career.png";
 import { useNavigate } from "react-router-dom";
 
