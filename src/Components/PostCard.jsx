@@ -16,7 +16,7 @@ import "../Styles/PostCard.css";
 const API = "http://localhost:8080";
 
 /* ───────────────────────────────────────── */
-// 🔹 Hook: автоплей + пауза, пока клип в зоне видимости
+// Hook: автоплей + пауза, пока клип в зоне видимости
 function useAutoplayOnScreen(threshold = 0.25) {
   const ref = useRef(null);
 
@@ -24,7 +24,6 @@ function useAutoplayOnScreen(threshold = 0.25) {
     const el = ref.current;
     if (!el) return;
 
-    // гарантируем старт из паузы (iOS может отклонить autoplay)
     el.pause();
 
     const io = new IntersectionObserver(
@@ -99,9 +98,9 @@ export default function PostCard({ post, onEdit, onDelete }) {
   const confirmDeletePost = async () => {
     try {
       await onDelete(post.postId);
-      toast.success('Пост успешно удалён ✅');
+      toast.success('Пост успешно удалён');
     } catch (e) {
-      toast.error('Ошибка при удалении поста ❌');
+      toast.error('Ошибка при удалении поста');
       console.error(e);
     } finally {
       setShowDeleteModal(false);
@@ -117,12 +116,12 @@ export default function PostCard({ post, onEdit, onDelete }) {
         <video
           ref={ref}
           src={src}
-          muted            /* mute → браузер разрешит autoplay */
+          muted            
           loop
           playsInline
           preload="metadata"
-          autoPlay         /* ⬅️ добавили обязательный атрибут */
-          controls         /* пользователь может включить звук */
+          autoPlay         
+          controls         
         />
       </div>
     );

@@ -45,7 +45,7 @@ function Direct({ conversationId, messages = [] }) {
 
         if (response.ok) {
             const newMessage = await response.json();
-            messages.unshift(newMessage); // если сообщения хранятся в родителе
+            messages.unshift(newMessage); 
             setMessageContent("");
         }
     };

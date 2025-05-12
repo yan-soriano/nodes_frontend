@@ -11,12 +11,11 @@ const Comments = ({ postId }) => {
   const currentUser = useSelector((state) => state.auth.user);
   const [newComment, setNewComment] = useState("");
   const [comments, setComments] = useState([]);
-  const [isCommenting, setIsCommenting] = useState(false); // Показывать/скрывать поле для нового комментария
-  const [showComments, setShowComments] = useState(false); // Показывать/скрывать все комментарии
-
+  const [isCommenting, setIsCommenting] = useState(false); 
+  const [showComments, setShowComments] = useState(false);
   const [commentToDelete, setCommentToDelete] = useState(null);
 
-  // Загружаем комментарии
+  
   useEffect(() => {
     const fetchComments = async () => {
       try {
@@ -117,10 +116,10 @@ const Comments = ({ postId }) => {
     }
   };
 
-  // Функция для переключения видимости комментариев и поля ввода
+  
   const handleToggleComments = () => {
     setShowComments(!showComments);
-    setIsCommenting(!isCommenting);  // Показываем поле для нового комментария вместе с комментариями
+    setIsCommenting(!isCommenting);  
   };
 
   return (
@@ -139,7 +138,7 @@ const Comments = ({ postId }) => {
               comment={comment}
               currentUser={currentUser}
               handleEditComment={handleEditComment}
-              handleDeleteComment={() => setCommentToDelete(comment.commentId)} // [Изменено]
+              handleDeleteComment={() => setCommentToDelete(comment.commentId)} 
             />
           ))}
         </div>

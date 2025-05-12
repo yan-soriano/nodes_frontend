@@ -5,8 +5,8 @@ import '../Styles/Comments.css';
 const Comment = ({ comment, currentUser, handleEditComment, handleDeleteComment }) => {
   const [authorName, setAuthorName] = useState("Загрузка...");
   const [avatarPath, setAvatarPath] = useState(null);
-  const [isEditing, setIsEditing] = useState(false); // Стейт для редактирования
-  const [updatedContent, setUpdatedContent] = useState(comment.content); // Стейт для нового текста комментария
+  const [isEditing, setIsEditing] = useState(false);
+  const [updatedContent, setUpdatedContent] = useState(comment.content); 
 
   useEffect(() => {
     const userId = comment.user?.id || comment.userId;
@@ -35,8 +35,8 @@ const Comment = ({ comment, currentUser, handleEditComment, handleDeleteComment 
     : "https://abrakadabra.fun/uploads/posts/2021-12/1640528661_1-abrakadabra-fun-p-serii-chelovek-na-avu-1.png";
 
   const handleSaveEdit = () => {
-    handleEditComment(comment.commentId, updatedContent); // Отправляем обновленный контент на сервер
-    setIsEditing(false); // Закрываем режим редактирования
+    handleEditComment(comment.commentId, updatedContent); 
+    setIsEditing(false); 
   };
 
   return (
@@ -52,14 +52,14 @@ const Comment = ({ comment, currentUser, handleEditComment, handleDeleteComment 
           <div className="comment-edit">
             <textarea
               value={updatedContent}
-              onChange={(e) => setUpdatedContent(e.target.value)} // Обновляем текст
+              onChange={(e) => setUpdatedContent(e.target.value)} 
               rows={4}
             />
             <button onClick={handleSaveEdit}><MdOutlineSaveAlt /></button>
             <button onClick={() => setIsEditing(false)}><MdOutlineCancel /></button>
           </div>
         ) : (
-          <div className="comment-content">{comment.content}</div> // Когда не в режиме редактирования
+          <div className="comment-content">{comment.content}</div> 
         )}
         <div className="comment-date">
           {new Date(comment.createdAt).toLocaleDateString()}

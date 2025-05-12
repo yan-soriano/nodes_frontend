@@ -15,7 +15,7 @@ export default function AuthLoader({ children }) {
         console.log("Restored user from localStorage:", parsedUser);
       } catch (err) {
         console.error("Failed to parse user from localStorage:", err);
-        // Возможно, нужно очистить localStorage в случае ошибки
+        
         localStorage.removeItem("user");
       }
     }

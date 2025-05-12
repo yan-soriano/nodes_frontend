@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useSelector } from 'react-redux'; // Подключаем useSelector для получения данных из Redux
+import { useSelector } from 'react-redux'; 
 import '../../Styles/Chats.css';
 import profile from '../../Images/profile-image.jpg';
 
@@ -8,17 +8,17 @@ function ChatsList({ onSelectConversation }) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    // Получаем данные о текущем пользователе из Redux
-    const userId = useSelector((state) => state.auth.user?.id); // Берем userId из Redux
+    
+    const userId = useSelector((state) => state.auth.user?.id);
 
     useEffect(() => {
         if (!userId) {
             setError("Ошибка: Не указан userId");
             setLoading(false);
-            return; // Выход, если userId не передан
+            return; 
         }
 
-        // Функция для получения списка чатов
+        
         const fetchConversations = async () => {
             try {
                 const response = await fetch(`http://localhost:8080/api/conversations/user/${userId}`);
@@ -26,7 +26,7 @@ function ChatsList({ onSelectConversation }) {
                     throw new Error('Не удалось загрузить чаты');
                 }
                 const data = await response.json();
-                setConversations(data); // сохраняем чаты в состояние
+                setConversations(data); 
             } catch (error) {
                 console.error("Ошибка при получении чатов:", error);
                 setError("Ошибка при загрузке чатов");
@@ -39,11 +39,11 @@ function ChatsList({ onSelectConversation }) {
     }, [userId]);
 
     if (loading) {
-        return <div>Загрузка чатов...</div>; // показываем сообщение о загрузке
+        return <div>Загрузка чатов...</div>; 
     }
 
     if (error) {
-        return <div>{error}</div>; // показываем ошибку, если она возникла
+        return <div>{error}</div>; 
     }
 
     return (
@@ -61,7 +61,7 @@ function ChatsList({ onSelectConversation }) {
                         <button
                             key={conversation.id}
                             className="chatsCard"
-                            onClick={() => onSelectConversation(conversation.id)} // вызываем переданную функцию
+                            onClick={() => onSelectConversation(conversation.id)} 
                         >
                             <img src={avatarUrl} className="chats-profile" alt="avatar" />
                             <h2 className="chats-name">{otherUser.name}</h2>

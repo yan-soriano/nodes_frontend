@@ -11,7 +11,7 @@ export default function Feed() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Вынесли fetchPosts в отдельную функцию
+  
   const fetchPosts = useCallback(async () => {
     if (!currentUser) return;
     setLoading(true);
@@ -34,7 +34,7 @@ export default function Feed() {
     }
   }, [currentUser]);
 
-  // Монтируем: загружаем посты и подписываемся на событие
+  //загружаем посты и подписываемся на событие
   useEffect(() => {
     fetchPosts();
 
