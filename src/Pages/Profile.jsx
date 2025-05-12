@@ -64,7 +64,7 @@ function Profile() {
       const updatedUser = await res.json();
       dispatch(setUser(updatedUser));
       setShowAvatarModal(false);
-      toast.success("Фото профилья успешно загружен");
+      toast.success("Фото профиля успешно загружено");
     } catch (e) {
       console.error('Ошибка загрузки аватарки:', e);
       toast.error("Ошибка загрузки аватарки");
