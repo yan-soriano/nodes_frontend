@@ -20,7 +20,7 @@ export default function SignUpForm() {
       name: name,
       password: password
     };
-    //если вы на локалке, то поменяйте запрос на этот fetch("http://localhost:8080/api/auth/register")
+    //АЛМАЗ: если ты на локалке, то поменяйте запрос на этот fetch("http://localhost:8080/api/auth/register")
 
     try {
       const response = await fetch("http://localhost:8080/api/auth/register", {
