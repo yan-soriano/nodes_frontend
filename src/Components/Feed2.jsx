@@ -6,11 +6,11 @@ import "../Styles/Main.css";
 const API = "http://localhost:8080";
 
 export default function Feed2() {
-  const currentUser = useSelector((state) => state.auth.user);  // Получаем текущего пользователя
-  const [posts, setPosts] = useState([]);  // Состояние для хранения постов
-  const [filteredPosts, setFilteredPosts] = useState([]);  // Состояние для фильтрованных постов
-  const [error, setError] = useState(null);  // Состояние для ошибки
-  const [loading, setLoading] = useState(true);  // Состояние загрузки
+  const currentUser = useSelector((state) => state.auth.user); 
+  const [posts, setPosts] = useState([]);  
+  const [filteredPosts, setFilteredPosts] = useState([]); 
+  const [error, setError] = useState(null);  
+  const [loading, setLoading] = useState(true);  
 
   /* ---------- загрузка постов ---------- */
   useEffect(() => {
