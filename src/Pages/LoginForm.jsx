@@ -26,11 +26,13 @@ export default function LoginForm() {
         headers: {
           "Content-Type": "application/json",
         },
+        credentials: "include",
         body: JSON.stringify({ email, password }),
       });
 
       if (!response.ok) {
-        throw new Error("");
+        const message = await response.text();
+        throw new Error(message || "Login failed");
       }
 
       const userData = await response.json();

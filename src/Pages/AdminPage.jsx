@@ -9,10 +9,19 @@ const AdminPage = () => {
 
   useEffect(() => {
     const fetchUsers = async () => {
-      const response = await fetch('http://localhost:8080/api/admin/users');
-      const data = await response.json();
-      setUsers(data);
-      setLoading(false);
+      try {
+        const response = await fetch('http://localhost:8080/api/admin/users', {
+          credentials: 'include',
+        });
+        if (!response.ok) throw new Error("Failed to load users");
+        const data = await response.json();
+        setUsers(data);
+      } catch (err) {
+        console.error(err);
+        setUsers([]);
+      } finally {
+        setLoading(false);
+      }
     };
 
     fetchUsers();
@@ -25,6 +34,7 @@ const AdminPage = () => {
       headers: {
         'Content-Type': 'application/json',
       },
+      credentials: 'include',
       body: JSON.stringify({ role: newRole }),
     });
 
@@ -52,6 +62,7 @@ const AdminPage = () => {
       headers: {
         'Content-Type': 'application/json',
       },
+      credentials: 'include',
       body: JSON.stringify({ role: newRole }),
     });
   

@@ -1,18 +1,27 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
 import "../Styles/ModeratorPage.css";
 
 export default function ModeratorPage() {
+  const user = useSelector((state) => state.auth.user);
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Загрузка постов с использованием userId
   useEffect(() => {
-    const userId = 42;  // Измените на актуальный userId
-    fetch(`http://localhost:8080/api/posts?userId=${userId}`)
+    if (!user?.id) {
+      setLoading(false);
+      setError(new Error("No user session"));
+      return;
+    }
+
+    setLoading(true);
+    fetch(`http://localhost:8080/api/posts?userId=${user.id}`, {
+      credentials: "include",
+    })
       .then((res) => {
-        if (!res.ok) throw new Error("Ошибка при загрузке данных");
+        if (!res.ok) throw new Error("Failed to fetch posts");
         return res.json();
       })
       .then((data) => {
@@ -23,38 +32,38 @@ export default function ModeratorPage() {
         setError(err);
         setLoading(false);
       });
-  }, []);
+  }, [user?.id]);
 
-  // Удаление поста
   const handleDelete = (postId) => {
-    if (!window.confirm("Вы уверены, что хотите удалить этот пост?")) return;
-    fetch(`http://localhost:8080/api/posts/${postId}`, { method: "DELETE" })
+    if (!window.confirm("Are you sure you want to delete this post?")) return;
+    fetch(`http://localhost:8080/api/posts/${postId}`, {
+      method: "DELETE",
+      credentials: "include",
+    })
       .then((res) => {
-        if (!res.ok) throw new Error("Ошибка при удалении поста");
+        if (!res.ok) throw new Error("Failed to delete post");
         setPosts((prev) => prev.filter((p) => p.postId !== postId));
       })
       .catch((err) => {
         setError(err);
-        console.error("Ошибка при удалении:", err);
+        console.error("Failed to delete post:", err);
       });
   };
 
-  // Рендеринг
-  if (loading) return <div>Загрузка...</div>;
-  if (error) return <div>Ошибка: {error.message}</div>;
+  if (loading) return <div>Loading...</div>;
+  if (error) return <div>Error: {error.message}</div>;
 
   return (
     <div>
-      <h1>Посты</h1>
+      <h1>Moderation</h1>
 
-      {/* Две кнопки-ссылки */}
       <div className="button-container">
         <Link to="/main" className="button-link home-link">
-          На главную
+          Back to main
         </Link>
 
         <Link to="/bad-words" className="button-link">
-          Управление запрещёнными словами
+          Manage banned words
         </Link>
       </div>
 
@@ -62,10 +71,10 @@ export default function ModeratorPage() {
         {posts.map((post) => (
           <li key={post.postId}>
             <h2>{post.title}</h2>
-            <p>Содержимое: {post.content}</p>
-            <small>Автор: {post.authorName}</small>
+            <p>Content: {post.content}</p>
+            <small>Author: {post.authorName}</small>
             <div>
-              <button onClick={() => handleDelete(post.postId)}>Удалить</button>
+              <button onClick={() => handleDelete(post.postId)}>Delete</button>
             </div>
           </li>
         ))}

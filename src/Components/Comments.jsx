@@ -11,15 +11,18 @@ const Comments = ({ postId }) => {
   const currentUser = useSelector((state) => state.auth.user);
   const [newComment, setNewComment] = useState("");
   const [comments, setComments] = useState([]);
-  const [isCommenting, setIsCommenting] = useState(false); 
+  const [isCommenting, setIsCommenting] = useState(false);
   const [showComments, setShowComments] = useState(false);
   const [commentToDelete, setCommentToDelete] = useState(null);
 
-  
   useEffect(() => {
+    if (!currentUser?.id) return;
+
     const fetchComments = async () => {
       try {
-        const response = await fetch(`http://localhost:8080/api/comments/post/${postId}`);
+        const response = await fetch(`http://localhost:8080/api/comments/post/${postId}`, {
+          credentials: "include",
+        });
         if (response.ok) {
           const data = await response.json();
           const commentsWithUserId = data.map((comment) => ({
@@ -28,18 +31,22 @@ const Comments = ({ postId }) => {
           }));
           setComments(commentsWithUserId);
         } else {
-          console.error("Ошибка при загрузке комментариев:", response.statusText);
+          console.error("?‘?ñ+óø õ‘?ñ úø?‘?‘?úóç ó???ç?‘'ø‘?ñç?:", response.statusText);
         }
       } catch (error) {
-        console.error("Ошибка при загрузке комментариев:", error);
+        console.error("?‘?ñ+óø õ‘?ñ úø?‘?‘?úóç ó???ç?‘'ø‘?ñç?:", error);
       }
     };
 
     fetchComments();
-  }, [postId, currentUser.id]);
+  }, [postId, currentUser?.id]);
 
   const handleAddComment = async () => {
     if (!newComment.trim()) return;
+    if (!currentUser?.id) {
+      toast.error("û??ç?+ø ‘??ø>ñ‘'‘? ø?ø‘'ø‘?óñ");
+      return;
+    }
 
     try {
       const response = await fetch(`http://localhost:8080/api/comments`, {
@@ -47,6 +54,7 @@ const Comments = ({ postId }) => {
         headers: {
           "Content-Type": "application/json",
         },
+        credentials: "include",
         body: JSON.stringify({
           content: newComment,
           postId,
@@ -63,10 +71,10 @@ const Comments = ({ postId }) => {
         setNewComment("");
         setIsCommenting(false);
       } else {
-        console.error("Ошибка при добавлении комментария:", response.statusText);
+        console.error("?‘?ñ+óø õ‘?ñ ??+ø?>ç?ññ ó???ç?‘'ø‘?ñ‘?:", response.statusText);
       }
     } catch (error) {
-      console.error("Ошибка при добавлении комментария:", error);
+      console.error("?‘?ñ+óø õ‘?ñ ??+ø?>ç?ññ ó???ç?‘'ø‘?ñ‘?:", error);
     }
   };
 
@@ -77,6 +85,7 @@ const Comments = ({ postId }) => {
         headers: {
           "Content-Type": "application/json",
         },
+        credentials: "include",
         body: JSON.stringify({ content: updatedContent }),
       });
 
@@ -88,10 +97,10 @@ const Comments = ({ postId }) => {
           )
         );
       } else {
-        console.error("Ошибка при редактировании комментария:", response.statusText);
+        console.error("?‘?ñ+óø õ‘?ñ ‘?ç?øó‘'ñ‘???ø?ññ ó???ç?‘'ø‘?ñ‘?:", response.statusText);
       }
     } catch (error) {
-      console.error("Ошибка при редактировании комментария:", error);
+      console.error("?‘?ñ+óø õ‘?ñ ‘?ç?øó‘'ñ‘???ø?ññ ó???ç?‘'ø‘?ñ‘?:", error);
     }
   };
 
@@ -99,27 +108,27 @@ const Comments = ({ postId }) => {
     try {
       const response = await fetch(`http://localhost:8080/api/comments/${commentToDelete}`, {
         method: "DELETE",
+        credentials: "include",
       });
 
       if (response.ok) {
         setComments((prevComments) =>
           prevComments.filter((comment) => comment.commentId !== commentToDelete)
         );
-        toast.success("Комментарий успешно удален");
+        toast.success("????ç?‘'ø‘?ñü ‘?‘?õç‘??? ‘??ø>ç?");
       } else {
-        toast.error("Ошибка при удалении комментария");
+        toast.error("?‘?ñ+óø õ‘?ñ ‘??ø>ç?ññ ó???ç?‘'ø‘?ñ‘?");
       }
     } catch (error) {
-      toast.error("Не удалось удалить комментарий");
+      toast.error("?ç ‘??ø>?‘?‘? ‘??ø>ñ‘'‘? ó???ç?‘'ø‘?ñü");
     } finally {
       setCommentToDelete(null);
     }
   };
 
-  
   const handleToggleComments = () => {
     setShowComments(!showComments);
-    setIsCommenting(!isCommenting);  
+    setIsCommenting(!isCommenting);
   };
 
   return (
@@ -138,7 +147,7 @@ const Comments = ({ postId }) => {
               comment={comment}
               currentUser={currentUser}
               handleEditComment={handleEditComment}
-              handleDeleteComment={() => setCommentToDelete(comment.commentId)} 
+              handleDeleteComment={() => setCommentToDelete(comment.commentId)}
             />
           ))}
         </div>
@@ -149,7 +158,7 @@ const Comments = ({ postId }) => {
           <textarea
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
-            placeholder="Напишите комментарий..."
+            placeholder="Write a comment..."
           />
           <button type="add-comment-btn" onClick={handleAddComment}>
             <FaArrowUp size={25} color="#fff" />
@@ -162,11 +171,11 @@ const Comments = ({ postId }) => {
           <div className="comment-modal-overlay">
             <div className="comment-modal-content">
               <p className="comment-modal-text">
-                Вы уверены, что <br /> хотите удалить этот комментарий?
+                Are you sure you want to delete this comment?
               </p>
               <div className="comment-modal-buttons">
-                <button onClick={confirmDeleteComment}>Да</button>
-                <button onClick={() => setCommentToDelete(null)}>Нет</button>
+                <button onClick={confirmDeleteComment}>Yes</button>
+                <button onClick={() => setCommentToDelete(null)}>No</button>
               </div>
             </div>
           </div>,

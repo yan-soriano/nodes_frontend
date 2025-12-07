@@ -1,7 +1,21 @@
 import { createSlice } from '@reduxjs/toolkit';
 
+const loadUser = () => {
+  try {
+    const raw = localStorage.getItem('user');
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    return parsed;
+  } catch (err) {
+    console.error("Failed to read user from localStorage:", err);
+    localStorage.removeItem('user');
+    return null;
+  }
+};
+
 const initialState = {
-  user: JSON.parse(localStorage.getItem('user')) || null,
+  user: loadUser(),
 };
 
 const authSlice = createSlice({

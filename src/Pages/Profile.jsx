@@ -27,7 +27,9 @@ function Profile() {
     const fetchUser = async () => {
       if (!user?.id) return;
       try {
-        const res = await fetch(`${API}/api/users/${user.id}`);
+        const res = await fetch(`${API}/api/users/${user.id}`, {
+          credentials: "include",
+        });
         if (!res.ok) throw new Error('Ошибка получения пользователя');
         const data = await res.json();
         dispatch(setUser(data));
@@ -58,6 +60,7 @@ function Profile() {
     try {
       const res = await fetch(`${API}/api/users/${user.id}/avatar`, {
         method: 'POST',
+        credentials: "include",
         body: formData,
       });
       if (!res.ok) throw new Error('Ошибка загрузки');
@@ -82,6 +85,7 @@ function Profile() {
       const res = await fetch(`${API}/api/users/${user.id}/bio`, {
         method: 'POST', 
         headers: { 'Content-Type': 'application/json' },
+        credentials: "include",
         body: JSON.stringify({ bio: bioInput }),
       });
       if (!res.ok) throw new Error('Ошибка сохранения био');
